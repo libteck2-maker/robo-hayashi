@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ロボ林相談ログ</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<style>
+  :root{
+    --bg:#f6f3ec; --card:#fffdf7; --ink:#2b2b26; --sub:#7a7568;
+    --line:#e3ddcf; --green:#0e7a3d; --green-soft:#dff2e2; --robo:#ffffff;
+    --accent:#b3541e;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+    font-size:16px; line-height:1.75;}
+  header{position:sticky; top:0; z-index:10; background:var(--bg); border-bottom:1px solid var(--line);
+    padding:10px 14px 0;}
+  h1{font-size:19px; margin:2px 0 8px; letter-spacing:.02em}
+  .tabs{display:flex; gap:8px}
+  .tab{flex:1; padding:9px 0 7px; text-align:center; font-weight:700; font-size:15px; color:var(--sub);
+    border:none; background:none; border-bottom:3px solid transparent; cursor:pointer}
+  .tab.on{color:var(--green); border-bottom-color:var(--green)}
+  main{max-width:720px; margin:0 auto; padding:14px 12px 60px}
+  .day{margin:22px 2px 10px; font-weight:800; font-size:15px; color:var(--accent)}
+  .day:first-child{margin-top:4px}
+  .round{margin-bottom:18px}
+  .q{display:flex; justify-content:flex-end; margin:8px 0}
+  .q .bub{background:var(--green-soft); border-radius:16px 16px 4px 16px; padding:10px 13px; max-width:88%;
+    white-space:pre-wrap; word-break:break-word}
+  .a{display:flex; justify-content:flex-start; margin:8px 0}
+  .a .bub{background:var(--robo); border:1px solid var(--line); border-radius:16px 16px 16px 4px; padding:10px 13px; max-width:94%;
+    word-break:break-word}
+  .who{font-size:12px; color:var(--sub); margin:0 4px 2px}
+  .a p, .q p{margin:0 0 8px}
+  .a p:last-child, .q p:last-child{margin-bottom:0}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px 14px; margin-bottom:14px}
+  .card h3{margin:0 0 6px; font-size:14px; color:var(--accent)}
+  .card ul{margin:0; padding-left:20px}
+  .card li{margin:3px 0}
+  .card li.lv2{margin-left:18px; list-style:none; font-size:15px}
+  .empty{color:var(--sub); text-align:center; padding:40px 0}
+  #gate{max-width:420px; margin:60px auto; padding:0 20px; text-align:center}
+  #gate input{width:100%; padding:12px; font-size:16px; border:1px solid var(--line); border-radius:10px; margin:12px 0}
+  #gate button{width:100%; padding:12px; font-size:16px; font-weight:700; color:#fff; background:var(--green);
+    border:none; border-radius:10px; cursor:pointer}
+  #reload{position:fixed; right:14px; bottom:14px; width:46px; height:46px; border-radius:50%;
+    background:var(--green); color:#fff; border:none; font-size:20px; box-shadow:0 2px 8px rgba(0,0,0,.25); cursor:pointer}
+  .err{color:#b00020; font-size:14px; min-height:20px}
+</style>
+</head>
+<body>
+<div id="gate" style="display:none">
+  <h1>ロボ林相談ログ</h1>
+  <p>合言葉を入れてね</p>
+  <input id="gate-in" type="password" autocomplete="current-password" placeholder="合言葉">
+  <div class="err" id="gate-err"></div>
+  <button id="gate-btn">開く</button>
+</div>
+
+<div id="app" style="display:none">
+  <header>
+    <h1>ロボ林相談ログ</h1>
+    <div class="tabs">
+      <button class="tab on" id="tab-gen">原文</button>
+      <button class="tab" id="tab-sum">モコの要約</button>
+    </div>
+  </header>
+  <main id="main"></main>
+  <button id="reload" title="読み直す">↻</button>
+</div>
+
+<script>
+const SB_URL = 'https://csqhsblosekjkjywgbcn.supabase.co';
+const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNzcWhzYmxvc2VramtqeXdnYmNuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ5MjU1MDgsImV4cCI6MjExMDUwMTUwOH0.aGQh7DR9hKtMU5sVAViApeb8q6As5TfT-eeDmq-Vp6s';
+const sb = supabase.createClient(SB_URL, SB_KEY);
+let entries = [];
+let tab = 'gen';
+
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+// **太字** だけ整え、段落は空行で分ける
+function fmt(text){
+  return esc(text).split(/\n{2,}/).map(function(p){
+    p = p.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+    return '<p>' + p + '</p>';
+  }).join('');
+}
+function dayLabel(day){
+  const p = day.split('-'); const d = new Date(+p[0], +p[1]-1, +p[2]);
+  const wk = ['日','月','火','水','木','金','土'][d.getDay()];
+  return (+p[0]) + '年' + (+p[1]) + '月' + (+p[2]) + '日（' + wk + '）';
+}
+function render(){
+  const main = document.getElementById('main');
+  document.getElementById('tab-gen').classList.toggle('on', tab === 'gen');
+  document.getElementById('tab-sum').classList.toggle('on', tab === 'sum');
+  if (!entries.length){ main.innerHTML = '<div class="empty">まだ記録がないよ</div>'; return; }
+  let html = '', lastDay = '';
+  entries.forEach(function(e){
+    if (e.day !== lastDay){ html += '<div class="day">' + esc(dayLabel(e.day)) + '</div>'; lastDay = e.day; }
+    if (tab === 'gen'){
+      html += '<div class="round">'
+        + '<div class="who" style="text-align:right">しゅんや</div>'
+        + '<div class="q"><div class="bub">' + fmt(e.question) + '</div></div>'
+        + '<div class="who">ロボ林</div>'
+        + '<div class="a"><div class="bub">' + fmt(e.answer) + '</div></div>'
+        + '</div>';
+    } else {
+      const lines = String(e.summary || '').split('\n').filter(function(l){ return l.trim(); });
+      let items = '';
+      lines.forEach(function(l){
+        const lv2 = /^\s{2,}-/.test(l);
+        items += '<li class="' + (lv2 ? 'lv2' : '') + '">' + esc(l.replace(/^\s*-\s*/, '')) + '</li>';
+      });
+      html += '<div class="card"><h3>往復' + e.round + '</h3><ul>' + items + '</ul></div>';
+    }
+  });
+  main.innerHTML = html;
+}
+async function load(){
+  const secret = localStorage.getItem('robo_secret') || '';
+  if (!secret){ showGate(''); return; }
+  const r = await sb.rpc('robo_list', { p_secret: secret });
+  if (r.error || !r.data || !r.data.ok){ showGate('合言葉が違うみたい'); localStorage.removeItem('robo_secret'); return; }
+  entries = r.data.entries || [];
+  document.getElementById('gate').style.display = 'none';
+  document.getElementById('app').style.display = '';
+  render();
+}
+function showGate(msg){
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('gate').style.display = '';
+  document.getElementById('gate-err').textContent = msg || '';
+}
+document.getElementById('gate-btn').addEventListener('click', function(){
+  const v = document.getElementById('gate-in').value.trim();
+  if (!v) return;
+  localStorage.setItem('robo_secret', v);
+  load();
+});
+document.getElementById('gate-in').addEventListener('keydown', function(e){ if (e.key === 'Enter') document.getElementById('gate-btn').click(); });
+document.getElementById('tab-gen').addEventListener('click', function(){ tab = 'gen'; render(); });
+document.getElementById('tab-sum').addEventListener('click', function(){ tab = 'sum'; render(); });
+document.getElementById('reload').addEventListener('click', load);
+load();
+</script>
+</body>
+</html>
