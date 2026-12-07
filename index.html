@@ -1,149 +1,336 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7F6F2">
 <title>ロボ林相談ログ</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <style>
-  :root{
-    --bg:#f6f3ec; --card:#fffdf7; --ink:#2b2b26; --sub:#7a7568;
-    --line:#e3ddcf; --green:#0e7a3d; --green-soft:#dff2e2; --robo:#ffffff;
-    --accent:#b3541e;
-  }
-  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
-  body{margin:0; background:var(--bg); color:var(--ink);
-    font-family:-apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
-    font-size:16px; line-height:1.75;}
-  header{position:sticky; top:0; z-index:10; background:var(--bg); border-bottom:1px solid var(--line);
-    padding:10px 14px 0;}
-  h1{font-size:19px; margin:2px 0 8px; letter-spacing:.02em}
-  .tabs{display:flex; gap:8px}
-  .tab{flex:1; padding:9px 0 7px; text-align:center; font-weight:700; font-size:15px; color:var(--sub);
-    border:none; background:none; border-bottom:3px solid transparent; cursor:pointer}
-  .tab.on{color:var(--green); border-bottom-color:var(--green)}
-  main{max-width:720px; margin:0 auto; padding:14px 12px 60px}
-  .day{margin:22px 2px 10px; font-weight:800; font-size:15px; color:var(--accent)}
-  .day:first-child{margin-top:4px}
-  .round{margin-bottom:18px}
-  .q{display:flex; justify-content:flex-end; margin:8px 0}
-  .q .bub{background:var(--green-soft); border-radius:16px 16px 4px 16px; padding:10px 13px; max-width:88%;
-    white-space:pre-wrap; word-break:break-word}
-  .a{display:flex; justify-content:flex-start; margin:8px 0}
-  .a .bub{background:var(--robo); border:1px solid var(--line); border-radius:16px 16px 16px 4px; padding:10px 13px; max-width:94%;
-    word-break:break-word}
-  .who{font-size:12px; color:var(--sub); margin:0 4px 2px}
-  .a p, .q p{margin:0 0 8px}
-  .a p:last-child, .q p:last-child{margin-bottom:0}
-  .card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px 14px; margin-bottom:14px}
-  .card h3{margin:0 0 6px; font-size:14px; color:var(--accent)}
-  .card ul{margin:0; padding-left:20px}
-  .card li{margin:3px 0}
-  .card li.lv2{margin-left:18px; list-style:none; font-size:15px}
-  .empty{color:var(--sub); text-align:center; padding:40px 0}
-  #gate{max-width:420px; margin:60px auto; padding:0 20px; text-align:center}
-  #gate input{width:100%; padding:12px; font-size:16px; border:1px solid var(--line); border-radius:10px; margin:12px 0}
-  #gate button{width:100%; padding:12px; font-size:16px; font-weight:700; color:#fff; background:var(--green);
-    border:none; border-radius:10px; cursor:pointer}
-  #reload{position:fixed; right:14px; bottom:14px; width:46px; height:46px; border-radius:50%;
-    background:var(--green); color:#fff; border:none; font-size:20px; box-shadow:0 2px 8px rgba(0,0,0,.25); cursor:pointer}
-  .err{color:#b00020; font-size:14px; min-height:20px}
+:root{
+  --bg:#F7F6F2;
+  --surface:#FFFFFF;
+  --ink:#1D1F24;
+  --ink-2:#5B5F69;
+  --ink-3:#8E929B;
+  --line:#E6E4DE;
+  --accent:#3F4FC4;
+  --accent-soft:#ECEEFB;
+  --robo:#1D1F24;
+  --mark:#FFF1B8;
+  --radius:18px;
+  --font:"Noto Sans JP","Noto Sans CJK JP","Hiragino Sans","Hiragino Kaku Gothic ProN",system-ui,sans-serif;
+  --num:"SF Pro Display","Inter","Helvetica Neue",var(--font);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-text-size-adjust:100%}
+body{min-height:100vh;overflow-x:hidden;font-feature-settings:"palt" 1}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.app{max-width:480px;margin:0 auto;min-height:100vh;position:relative}
+.screen{display:none;min-height:100vh}
+.screen.on{display:block}
+
+#gate{display:none;flex-direction:column;justify-content:center;padding:0 28px 12vh}
+#gate.on{display:flex}
+.logo{width:56px;height:56px;border-radius:16px;background:var(--ink);display:grid;place-items:center;margin-bottom:28px}
+.logo span{display:block;width:22px;height:22px;border-radius:50%;border:3px solid #fff;position:relative}
+.logo span::after{content:"";position:absolute;right:-9px;bottom:-9px;width:9px;height:9px;border-radius:50%;background:var(--accent);border:2px solid var(--ink)}
+.gate-title{font-size:28px;font-weight:700;letter-spacing:.02em;line-height:1.3}
+.gate-sub{margin-top:8px;color:var(--ink-2);font-size:15px;line-height:1.7}
+.gate-form{margin-top:40px}
+.gate-form label{display:block;font-size:13px;font-weight:700;color:var(--ink-2);margin-bottom:8px;letter-spacing:.04em}
+.gate-input{width:100%;height:56px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);padding:0 18px;font:inherit;font-size:18px;letter-spacing:.2em;color:var(--ink);outline:none;transition:border-color .15s}
+.gate-input:focus{border-color:var(--accent)}
+.gate-err{min-height:22px;margin-top:8px;font-size:13px;color:#C2412D}
+.btn-primary{width:100%;height:56px;border-radius:14px;background:var(--ink);color:#fff;font-size:17px;font-weight:700;letter-spacing:.06em;margin-top:6px}
+.btn-primary:active{opacity:.85}
+.gate-foot{margin-top:28px;font-size:12px;color:var(--ink-3);text-align:center}
+
+.top{position:sticky;top:0;z-index:10;background:rgba(247,246,242,.92);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px)}
+.top-row{display:flex;align-items:center;gap:8px;height:56px;padding:0 12px 0 20px}
+.top-title{font-size:19px;font-weight:700;flex:1;letter-spacing:.02em}
+.icon-btn{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:var(--ink-2)}
+.icon-btn:active{background:var(--line)}
+.icon-btn svg{width:22px;height:22px}
+
+.list-wrap{padding:4px 16px 48px}
+.gen{margin-top:20px}
+.gen-head{position:sticky;top:56px;z-index:5;background:var(--bg);display:flex;align-items:baseline;gap:10px;padding:10px 4px 12px}
+.gen-num{font-family:var(--num);font-size:30px;font-weight:700;letter-spacing:-.01em;line-height:1}
+.gen-label{font-size:13px;font-weight:700;color:var(--ink-2)}
+.gen-count{margin-left:auto;font-size:12px;color:var(--ink-3)}
+.gen-badge{font-size:11px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:3px 8px;border-radius:99px;align-self:center}
+.days{background:var(--surface);border-radius:var(--radius);overflow:hidden;box-shadow:0 1px 0 var(--line),0 0 0 1px var(--line) inset}
+.day{display:flex;gap:16px;align-items:center;width:100%;text-align:left;padding:16px 16px 16px 18px;position:relative}
+.day + .day::before{content:"";position:absolute;left:84px;right:0;top:0;height:1px;background:var(--line)}
+.day:active{background:#F2F1EC}
+.day-date{width:50px;flex:none;text-align:center}
+.day-d{font-family:var(--num);font-size:28px;font-weight:700;line-height:1}
+.day-m{font-size:11px;color:var(--ink-3);margin-top:4px;letter-spacing:.04em}
+.day-body{flex:1;min-width:0}
+.day-meta{font-size:12px;color:var(--ink-2);display:flex;gap:8px;align-items:center}
+.day-meta b{color:var(--accent);font-weight:700}
+.day-q{margin-top:4px;font-size:15px;line-height:1.55;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.chev{flex:none;color:var(--ink-3)}
+.list-foot{text-align:center;font-size:12px;color:var(--ink-3);margin-top:28px}
+.empty{color:var(--ink-3);text-align:center;padding:48px 0;font-size:14px}
+
+.day-head{padding:2px 20px 0}
+.crumb{font-size:12px;color:var(--ink-3);letter-spacing:.04em}
+.crumb b{color:var(--ink-2);font-weight:700}
+.day-title{font-size:24px;font-weight:700;margin-top:2px;letter-spacing:.01em}
+.day-title small{font-size:15px;color:var(--ink-2);font-weight:500;margin-left:4px}
+.seg{display:flex;margin:12px 16px 0;padding:4px;background:#ECEBE6;border-radius:13px}
+.seg button{flex:1;height:40px;border-radius:10px;font-size:15px;font-weight:700;color:var(--ink-2);transition:background .15s,color .15s}
+.seg button.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.top .seg{margin-bottom:10px}
+.read{padding:8px 16px 32px}
+
+.round-sep{display:flex;align-items:center;gap:10px;margin:26px 4px 16px;font-size:12px;font-weight:700;color:var(--ink-3);letter-spacing:.12em}
+.round-sep::before,.round-sep::after{content:"";flex:1;height:1px;background:var(--line)}
+.round-sep:first-child{margin-top:12px}
+
+.q{display:flex;justify-content:flex-end;margin-left:44px}
+.q-bubble{background:var(--accent);color:#fff;font-size:16px;line-height:1.7;padding:12px 16px;border-radius:20px 20px 6px 20px;white-space:pre-wrap;word-break:break-word}
+.q-who{text-align:right;font-size:11px;color:var(--ink-3);margin:6px 6px 0}
+
+.a{margin-top:18px}
+.a-who{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;margin:0 0 8px 2px}
+.a-av{width:26px;height:26px;border-radius:8px;background:var(--robo);display:grid;place-items:center}
+.a-av i{display:block;width:10px;height:10px;border-radius:50%;border:2px solid #fff}
+.a-card{background:var(--surface);border-radius:6px 20px 20px 20px;padding:16px 18px 18px;box-shadow:0 0 0 1px var(--line) inset;font-size:16px;line-height:1.9;letter-spacing:.01em;word-break:break-word}
+.a-card p + p,.a-card p + ul,.a-card ul + p,.a-card ol + p,.a-card p + ol{margin-top:.9em}
+.a-card ul,.a-card ol{padding-left:1.3em}
+.a-card li{margin:.25em 0}
+.a-card li::marker{color:var(--ink-3)}
+.a-card strong{font-weight:700;background:linear-gradient(transparent 62%,var(--mark) 62%)}
+
+.sum-card{background:var(--surface);border-radius:var(--radius);box-shadow:0 0 0 1px var(--line) inset;padding:16px 18px 18px;margin-top:14px}
+.sum-card:first-child{margin-top:8px}
+.sum-top{display:flex;align-items:center;gap:8px}
+.sum-no{font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:3px 9px;border-radius:99px;letter-spacing:.06em}
+.sum-q{margin-top:10px;font-size:13px;line-height:1.6;color:var(--ink-2);padding-left:10px;border-left:2px solid var(--line)}
+.sum-list{list-style:none;margin-top:12px}
+.sum-list > li{position:relative;padding-left:18px;font-size:16px;line-height:1.75;margin-top:8px}
+.sum-list > li::before{content:"";position:absolute;left:2px;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--ink)}
+.sum-list ul{list-style:none;margin-top:4px}
+.sum-list ul li{position:relative;padding-left:16px;font-size:14px;line-height:1.7;color:var(--ink-2);margin-top:2px}
+.sum-list ul li::before{content:"";position:absolute;left:2px;top:.8em;width:7px;height:1.5px;background:var(--ink-3)}
+.sum-by{margin-top:18px;text-align:center;font-size:12px;color:var(--ink-3)}
+
+.pager{display:flex;gap:10px;padding:8px 16px calc(28px + env(safe-area-inset-bottom))}
+.pager button{flex:1;min-height:60px;border-radius:14px;background:var(--surface);box-shadow:0 0 0 1px var(--line) inset;text-align:left;padding:10px 14px}
+.pager button.next{text-align:right}
+.pager button:disabled{opacity:.35}
+.pager small{display:block;font-size:11px;color:var(--ink-3)}
+.pager span{font-size:15px;font-weight:700}
 </style>
 </head>
 <body>
-<div id="gate" style="display:none">
-  <h1>ロボ林相談ログ</h1>
-  <p>合言葉を入れてね</p>
-  <input id="gate-in" type="password" autocomplete="current-password" placeholder="合言葉">
-  <div class="err" id="gate-err"></div>
-  <button id="gate-btn">開く</button>
+<div class="app">
+
+  <section id="gate" class="screen">
+    <div class="logo" aria-hidden="true"><span></span></div>
+    <h1 class="gate-title">ロボ林相談ログ</h1>
+    <p class="gate-sub">ロボ林との相談を、あとから読み返す場所。</p>
+    <form class="gate-form" id="gateForm" autocomplete="off">
+      <label for="pass">合言葉</label>
+      <input class="gate-input" id="pass" type="password" inputmode="text" enterkeyhint="go" placeholder="••••••">
+      <div class="gate-err" id="gateErr"></div>
+      <button class="btn-primary" type="submit">ひらく</button>
+    </form>
+    <p class="gate-foot">しゅんや専用</p>
+  </section>
+
+  <section id="list" class="screen">
+    <header class="top">
+      <div class="top-row">
+        <div class="top-title">ロボ林相談ログ</div>
+        <button class="icon-btn" id="refreshBtn" aria-label="更新">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
+        </button>
+      </div>
+    </header>
+    <div class="list-wrap" id="listBody"></div>
+  </section>
+
+  <section id="day" class="screen">
+    <header class="top">
+      <div class="top-row" style="padding-left:6px">
+        <button class="icon-btn" aria-label="一覧へ" onclick="go('#list')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <div class="top-title"><div id="dayTopTitle" style="font-size:18px;line-height:1.25"></div><div class="crumb" id="dayCrumb"></div></div>
+      </div>
+      <div class="seg" role="tablist">
+        <button role="tab" data-tab="gen">原文</button>
+        <button role="tab" data-tab="sum">モコの要約</button>
+      </div>
+    </header>
+    <div class="read" id="readBody"></div>
+    <nav class="pager" id="pager"></nav>
+  </section>
+
 </div>
 
-<div id="app" style="display:none">
-  <header>
-    <h1>ロボ林相談ログ</h1>
-    <div class="tabs">
-      <button class="tab on" id="tab-gen">原文</button>
-      <button class="tab" id="tab-sum">モコの要約</button>
-    </div>
-  </header>
-  <main id="main"></main>
-  <button id="reload" title="読み直す">↻</button>
-</div>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
 const SB_URL = 'https://csqhsblosekjkjywgbcn.supabase.co';
 const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNzcWhzYmxvc2VramtqeXdnYmNuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ5MjU1MDgsImV4cCI6MjExMDUwMTUwOH0.aGQh7DR9hKtMU5sVAViApeb8q6As5TfT-eeDmq-Vp6s';
 const sb = supabase.createClient(SB_URL, SB_KEY);
-let entries = [];
-let tab = 'gen';
+let RECORDS = [];
+let loaded = false;
+let loading = false;
 
-function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
-// **太字** だけ整え、段落は空行で分ける
-function fmt(text){
-  return esc(text).split(/\n{2,}/).map(function(p){
-    p = p.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
-    return '<p>' + p + '</p>';
-  }).join('');
-}
-function dayLabel(day){
-  const p = day.split('-'); const d = new Date(+p[0], +p[1]-1, +p[2]);
-  const wk = ['日','月','火','水','木','金','土'][d.getDay()];
-  return (+p[0]) + '年' + (+p[1]) + '月' + (+p[2]) + '日（' + wk + '）';
-}
-function render(){
-  const main = document.getElementById('main');
-  document.getElementById('tab-gen').classList.toggle('on', tab === 'gen');
-  document.getElementById('tab-sum').classList.toggle('on', tab === 'sum');
-  if (!entries.length){ main.innerHTML = '<div class="empty">まだ記録がないよ</div>'; return; }
-  let html = '', lastDay = '';
-  entries.forEach(function(e){
-    if (e.day !== lastDay){ html += '<div class="day">' + esc(dayLabel(e.day)) + '</div>'; lastDay = e.day; }
-    if (tab === 'gen'){
-      html += '<div class="round">'
-        + '<div class="who" style="text-align:right">しゅんや</div>'
-        + '<div class="q"><div class="bub">' + fmt(e.question) + '</div></div>'
-        + '<div class="who">ロボ林</div>'
-        + '<div class="a"><div class="bub">' + fmt(e.answer) + '</div></div>'
-        + '</div>';
-    } else {
-      const lines = String(e.summary || '').split('\n').filter(function(l){ return l.trim(); });
-      let items = '';
-      lines.forEach(function(l){
-        const lv2 = /^\s{2,}-/.test(l);
-        items += '<li class="' + (lv2 ? 'lv2' : '') + '">' + esc(l.replace(/^\s*-\s*/, '')) + '</li>';
-      });
-      html += '<div class="card"><h3>往復' + e.round + '</h3><ul>' + items + '</ul></div>';
+const WD = ["日","月","火","水","木","金","土"];
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const inline = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+function parseDate(d){ const [y,m,dd] = String(d).split("-").map(Number); const dt = new Date(y, m-1, dd); return {y,m,d:dd,wd:WD[dt.getDay()]}; }
+
+function md(text){
+  const out = []; let list = null;
+  const flush = () => { if(list){ out.push(`<${list.t}>${list.items.map(i=>`<li>${inline(i)}</li>`).join("")}</${list.t}>`); list=null; } };
+  for(const block of String(text || '').trim().split(/\n{2,}/)){
+    for(const line of block.split("\n")){
+      const ul = line.match(/^\s*[-・]\s+(.*)/), ol = line.match(/^\s*\d+[.)]\s+(.*)/);
+      if(ul||ol){ const t = ul?"ul":"ol"; if(!list||list.t!==t){ flush(); list={t,items:[]}; } list.items.push((ul||ol)[1]); }
+      else { flush(); if(line.trim()) out.push(`<p>${inline(line)}</p>`); }
     }
-  });
-  main.innerHTML = html;
+    flush();
+  }
+  return out.join("");
 }
-async function load(){
+function sumList(text){
+  let html = "", open = false;
+  for(const raw of String(text || '').split("\n")){
+    const m = raw.match(/^(\s*)[-・]\s+(.*)/); if(!m) continue;
+    if(m[1].length){ if(!open){ html = html.replace(/<\/li>$/,"<ul>"); open = true; } html += `<li>${inline(m[2])}</li>`; }
+    else { if(open){ html += "</ul></li>"; open = false; } html += `<li>${inline(m[2])}</li>`; }
+  }
+  if(open) html += "</ul></li>";
+  return `<ul class="sum-list">${html}</ul>`;
+}
+
+function tree(){
+  const gens = {};
+  for(const r of RECORDS){ (gens[r.gen] ||= {}); (gens[r.gen][r.day] ||= []).push(r); }
+  return Object.keys(gens).sort().reverse().map(g => ({
+    gen:g,
+    days:Object.keys(gens[g]).sort().reverse().map(d => ({ day:d, rounds:gens[g][d].sort((a,b)=>a.round-b.round) }))
+  }));
+}
+const flatDays = () => tree().flatMap(g => g.days.map(d => ({gen:g.gen, ...d})));
+
+const state = { tab:"gen" };
+const $ = id => document.getElementById(id);
+const chev = `<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>`;
+
+function renderList(){
+  const t = tree();
+  if (!t.length){ $("listBody").innerHTML = `<p class="empty">まだ記録がないよ</p>`; return; }
+  $("listBody").innerHTML = t.map((g,gi) => {
+    const n = g.days.reduce((a,d)=>a+d.rounds.length,0);
+    return `<section class="gen">
+      <div class="gen-head">
+        <span class="gen-num">${esc(g.gen)}</span>
+        <span class="gen-label">世代</span>
+        ${gi===0?'<span class="gen-badge">いまのロボ林</span>':''}
+        <span class="gen-count">${g.days.length}日・${n}往復</span>
+      </div>
+      <div class="days">${g.days.map(d => {
+        const p = parseDate(d.day);
+        return `<button class="day" onclick="go('#day/${d.day}/${state.tab}')">
+          <div class="day-date"><div class="day-d">${p.d}</div><div class="day-m">${p.m}月・${p.wd}</div></div>
+          <div class="day-body">
+            <div class="day-meta"><b>${d.rounds.length}往復</b><span>${p.y}年${p.m}月${p.d}日</span></div>
+            <div class="day-q">${esc(d.rounds[0].question)}</div>
+          </div>${chev}
+        </button>`; }).join("")}
+      </div>
+    </section>`;
+  }).join("") + `<p class="list-foot">新しい世代が上にきます</p>`;
+}
+
+function renderDay(dayKey){
+  const all = flatDays(); const i = all.findIndex(d => d.day===dayKey);
+  if(i<0){ go("#list"); return; }
+  const d = all[i], p = parseDate(d.day);
+  $("dayTopTitle").textContent = `${p.m}月${p.d}日（${p.wd}）`;
+  $("dayCrumb").innerHTML = `<b>${esc(d.gen)} 世代</b>　·　${d.rounds.length}往復`;
+  document.querySelectorAll(".seg button").forEach(b => b.classList.toggle("on", b.dataset.tab===state.tab));
+
+  if(state.tab==="gen"){
+    $("readBody").innerHTML = d.rounds.map(r => `
+      <div class="round-sep">往復 ${r.round}</div>
+      <div class="q"><div class="q-bubble">${esc(r.question)}</div></div>
+      <div class="q-who">しゅんや</div>
+      <div class="a">
+        <div class="a-who"><span class="a-av"><i></i></span>ロボ林</div>
+        <div class="a-card">${md(r.answer)}</div>
+      </div>`).join("");
+  } else {
+    $("readBody").innerHTML = d.rounds.map(r => `
+      <article class="sum-card">
+        <div class="sum-top"><span class="sum-no">往復 ${r.round}</span></div>
+        <p class="sum-q">${esc(r.question)}</p>
+        ${sumList(r.summary)}
+      </article>`).join("") + `<p class="sum-by">モコがまとめました</p>`;
+  }
+
+  const newer = all[i-1], older = all[i+1];
+  const lab = x => { const q = parseDate(x.day); return `${q.m}月${q.d}日（${q.wd}）`; };
+  $("pager").innerHTML =
+    `<button ${older?`onclick="go('#day/${older.day}/${state.tab}')"`:"disabled"}><small>‹ 前の日</small><span>${older?lab(older):"—"}</span></button>`+
+    `<button class="next" ${newer?`onclick="go('#day/${newer.day}/${state.tab}')"`:"disabled"}><small>次の日 ›</small><span>${newer?lab(newer):"—"}</span></button>`;
+}
+
+function show(id){ document.querySelectorAll(".screen").forEach(s => s.classList.toggle("on", s.id===id)); }
+function go(h){ if(location.hash===h) render(); else location.hash = h; }
+function render(){
   const secret = localStorage.getItem('robo_secret') || '';
-  if (!secret){ showGate(''); return; }
-  const r = await sb.rpc('robo_list', { p_secret: secret });
-  if (r.error || !r.data || !r.data.ok){ showGate('合言葉が違うみたい'); localStorage.removeItem('robo_secret'); return; }
-  entries = r.data.entries || [];
-  document.getElementById('gate').style.display = 'none';
-  document.getElementById('app').style.display = '';
-  render();
+  if (!secret){ show("gate"); return; }
+  if (!loaded){ load(); return; }
+  const h = location.hash || "#list";
+  if(h.startsWith("#day/")){
+    const [, dayKey, tab] = h.split("/");
+    state.tab = tab==="sum" ? "sum" : "gen";
+    show("day"); renderDay(dayKey); window.scrollTo(0,0); return;
+  }
+  show("list"); renderList();
 }
-function showGate(msg){
-  document.getElementById('app').style.display = 'none';
-  document.getElementById('gate').style.display = '';
-  document.getElementById('gate-err').textContent = msg || '';
+
+async function load(){
+  if (loading) return;
+  loading = true;
+  const secret = localStorage.getItem('robo_secret') || '';
+  try {
+    const r = await sb.rpc('robo_list', { p_secret: secret });
+    if (r.error || !r.data || !r.data.ok) throw new Error('auth');
+    RECORDS = r.data.entries || [];
+    loaded = true;
+    $("gateErr").textContent = "";
+    render();
+  } catch(e) {
+    localStorage.removeItem('robo_secret');
+    loaded = false;
+    show("gate");
+    $("gateErr").textContent = "合言葉が違うみたい";
+  } finally { loading = false; }
 }
-document.getElementById('gate-btn').addEventListener('click', function(){
-  const v = document.getElementById('gate-in').value.trim();
-  if (!v) return;
+
+document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => {
+  const dayKey = location.hash.split("/")[1]; go(`#day/${dayKey}/${b.dataset.tab}`);
+}));
+$("gateForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const v = $("pass").value.trim();
+  if(!v){ $("gateErr").textContent = "合言葉を入れてください"; return; }
   localStorage.setItem('robo_secret', v);
+  loaded = false;
   load();
 });
-document.getElementById('gate-in').addEventListener('keydown', function(e){ if (e.key === 'Enter') document.getElementById('gate-btn').click(); });
-document.getElementById('tab-gen').addEventListener('click', function(){ tab = 'gen'; render(); });
-document.getElementById('tab-sum').addEventListener('click', function(){ tab = 'sum'; render(); });
-document.getElementById('reload').addEventListener('click', load);
-load();
+$("refreshBtn").addEventListener("click", () => { loaded = false; load(); });
+window.addEventListener("hashchange", render);
+render();
 </script>
 </body>
 </html>
