@@ -56,9 +56,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 .gen{margin-top:20px}
 .gen-head{position:sticky;top:56px;z-index:5;background:var(--bg);display:flex;align-items:baseline;gap:10px;padding:10px 4px 12px}
 .gen-num{font-family:var(--num);font-size:30px;font-weight:700;letter-spacing:-.01em;line-height:1}
-.gen-label{font-size:13px;font-weight:700;color:var(--ink-2)}
+.gen-label{font-size:13px;font-weight:700;color:var(--ink-2);white-space:nowrap}
 .gen-count{margin-left:auto;font-size:12px;color:var(--ink-3)}
-.gen-badge{font-size:11px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:3px 8px;border-radius:99px;align-self:center}
+.gen-badge{font-size:11px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:3px 8px;border-radius:99px;align-self:center;white-space:nowrap}
 .days{background:var(--surface);border-radius:var(--radius);overflow:hidden;box-shadow:0 1px 0 var(--line),0 0 0 1px var(--line) inset}
 .day{display:flex;gap:16px;align-items:center;width:100%;text-align:left;padding:16px 16px 16px 18px;position:relative}
 .day + .day::before{content:"";position:absolute;left:84px;right:0;top:0;height:1px;background:var(--line)}
@@ -123,6 +123,49 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 .pager button:disabled{opacity:.35}
 .pager small{display:block;font-size:11px;color:var(--ink-3)}
 .pager span{font-size:15px;font-weight:700}
+
+/* ───────── v3追加：検索・特集・棚・サブ画面 ───────── */
+.search-bar{display:flex;gap:8px;margin:14px 16px 0}
+.search-bar input{flex:1;height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);padding:0 14px;font:inherit;font-size:15px;color:var(--ink);outline:none;min-width:0}
+.search-bar input:focus{border-color:var(--accent)}
+.search-bar button{height:46px;padding:0 16px;border-radius:12px;background:var(--ink);color:#fff;font-size:14px;font-weight:700;flex:none}
+.feat{margin:16px 16px 0;display:grid;gap:10px}
+.feat-card{display:block;width:100%;text-align:left;background:var(--surface);border-radius:var(--radius);box-shadow:0 0 0 1px var(--line) inset;padding:14px 16px}
+.feat-card:active{background:#F2F1EC}
+.feat-label{font-size:11px;font-weight:700;color:var(--accent);letter-spacing:.08em}
+.feat-q{margin-top:6px;font-size:15px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.feat-meta{margin-top:6px;font-size:12px;color:var(--ink-3)}
+.shelf{margin:22px 16px 0}
+.shelf-head{font-size:13px;font-weight:700;color:var(--ink-2);letter-spacing:.06em;margin:0 4px 10px}
+.shelf-card{display:block;width:100%;text-align:left;background:var(--accent-soft);border-radius:14px;padding:12px 14px;margin-top:8px}
+.shelf-card:active{opacity:.8}
+.shelf-q{font-size:14px;line-height:1.65;color:var(--ink)}
+.shelf-meta{margin-top:4px;font-size:11px;color:var(--ink-2)}
+.links{display:flex;gap:10px;margin:22px 16px 0}
+.links button{flex:1;min-height:52px;border-radius:14px;background:var(--surface);box-shadow:0 0 0 1px var(--line) inset;font-size:14px;font-weight:700;padding:10px}
+.links button small{display:block;font-size:11px;font-weight:500;color:var(--ink-3);margin-top:2px}
+.memo-btn{font-size:11px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:4px 10px;border-radius:99px;align-self:center;white-space:nowrap}
+.sub-wrap{padding:16px 16px 48px}
+.tl-item{background:var(--surface);border-radius:14px;box-shadow:0 0 0 1px var(--line) inset;padding:14px 16px;margin-top:10px}
+.tl-date{font-size:12px;font-weight:700;color:var(--accent)}
+.tl-body{margin-top:6px;font-size:15px;line-height:1.7;white-space:pre-wrap}
+.cmp-pair{margin-top:14px}
+.cmp-card{background:var(--surface);border-radius:14px;box-shadow:0 0 0 1px var(--line) inset;padding:12px 14px;margin-top:8px;width:100%;text-align:left;display:block}
+.cmp-card:active{background:#F2F1EC}
+.cmp-gen{font-size:11px;font-weight:700;color:var(--accent)}
+.cmp-q{margin-top:4px;font-size:14px;line-height:1.6}
+.memo-body{background:var(--surface);border-radius:var(--radius);box-shadow:0 0 0 1px var(--line) inset;padding:16px 18px;font-size:14px;line-height:1.85;white-space:pre-wrap;word-break:break-word}
+.copy-btn{width:100%;height:50px;border-radius:12px;background:var(--ink);color:#fff;font-size:15px;font-weight:700;margin-top:14px}
+.copy-btn:active{opacity:.85}
+.res-item{display:block;width:100%;text-align:left;background:var(--surface);border-radius:14px;box-shadow:0 0 0 1px var(--line) inset;padding:12px 14px;margin-top:10px}
+.res-item:active{background:#F2F1EC}
+.res-meta{font-size:11px;font-weight:700;color:var(--accent)}
+.res-q{margin-top:4px;font-size:14px;font-weight:700;line-height:1.55}
+.res-snip{margin-top:4px;font-size:13px;color:var(--ink-2);line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tts-row{margin:4px 0 6px;display:flex;justify-content:flex-end}
+.tts-btn{font-size:13px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:8px 14px;border-radius:99px}
+.tts-btn.playing{color:#fff;background:var(--accent)}
+
 </style>
 </head>
 <body>
@@ -170,6 +213,58 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
     <nav class="pager" id="pager"></nav>
   </section>
 
+
+  <section id="results" class="screen">
+    <header class="top">
+      <div class="top-row" style="padding-left:6px">
+        <button class="icon-btn" aria-label="一覧へ" onclick="go('#list')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <div class="top-title" style="font-size:17px">検索結果</div>
+      </div>
+    </header>
+    <div class="sub-wrap" id="resultsBody"></div>
+  </section>
+
+  <section id="timeline" class="screen">
+    <header class="top">
+      <div class="top-row" style="padding-left:6px">
+        <button class="icon-btn" aria-label="一覧へ" onclick="go('#list')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <div class="top-title" style="font-size:17px">決まったこと</div>
+      </div>
+    </header>
+    <div class="sub-wrap" id="timelineBody"></div>
+  </section>
+
+  <section id="compare" class="screen">
+    <header class="top">
+      <div class="top-row" style="padding-left:6px">
+        <button class="icon-btn" aria-label="一覧へ" onclick="go('#list')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <div class="top-title" style="font-size:17px">世代比べ</div>
+      </div>
+    </header>
+    <div class="sub-wrap" id="compareBody"></div>
+  </section>
+
+  <section id="memo" class="screen">
+    <header class="top">
+      <div class="top-row" style="padding-left:6px">
+        <button class="icon-btn" aria-label="一覧へ" onclick="go('#list')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <div class="top-title" style="font-size:17px" id="memoTitle">引き継ぎメモ</div>
+      </div>
+    </header>
+    <div class="sub-wrap">
+      <div class="memo-body" id="memoBody"></div>
+      <button class="copy-btn" id="memoCopy">メモをコピーする</button>
+    </div>
+  </section>
+
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
@@ -178,6 +273,7 @@ const SB_URL = 'https://csqhsblosekjkjywgbcn.supabase.co';
 const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNzcWhzYmxvc2VramtqeXdnYmNuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ5MjU1MDgsImV4cCI6MjExMDUwMTUwOH0.aGQh7DR9hKtMU5sVAViApeb8q6As5TfT-eeDmq-Vp6s';
 const sb = supabase.createClient(SB_URL, SB_KEY);
 let RECORDS = [];
+let MEMOS = [];
 let loaded = false;
 let loading = false;
 
@@ -185,6 +281,7 @@ const WD = ["日","月","火","水","木","金","土"];
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const inline = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
 function parseDate(d){ const [y,m,dd] = String(d).split("-").map(Number); const dt = new Date(y, m-1, dd); return {y,m,d:dd,wd:WD[dt.getDay()]}; }
+function dayLabel(dstr){ const p = parseDate(dstr); return `${p.m}月${p.d}日（${p.wd}）`; }
 
 function md(text){
   const out = []; let list = null;
@@ -219,21 +316,75 @@ function tree(){
   }));
 }
 const flatDays = () => tree().flatMap(g => g.days.map(d => ({gen:g.gen, ...d})));
+const sortedEntries = () => [...RECORDS].sort((a,b) => a.day === b.day ? a.round - b.round : (a.day < b.day ? -1 : 1));
 
 const state = { tab:"gen" };
 const $ = id => document.getElementById(id);
 const chev = `<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>`;
 
+/* ───────── 特集カード ───────── */
+function featHtml(){
+  const es = sortedEntries();
+  if (!es.length) return "";
+  let html = `<form class="search-bar" id="searchForm"><input id="searchInput" type="search" placeholder="言葉で探す（問い・回答・要約）" enterkeyhint="search"><button type="submit">探す</button></form>`;
+  html += `<div class="feat">`;
+  // 今日の1枚：日付で決まる1件
+  const now = new Date();
+  const seed = now.getFullYear()*10000 + (now.getMonth()+1)*100 + now.getDate();
+  const pick = es[seed % es.length];
+  html += `<button class="feat-card" onclick="go('#day/${pick.day}/gen')">
+    <div class="feat-label">今日の1枚</div>
+    <div class="feat-q">${esc(pick.question)}</div>
+    <div class="feat-meta">${dayLabel(pick.day)} ・ 往復${pick.round} ・ ${esc(pick.gen)}世代</div>
+  </button>`;
+  // ふりかえり：7日前にもっとも近い過去の日（3〜14日前）
+  const dayMs = dstr => { const p = parseDate(dstr); return new Date(p.y, p.m-1, p.d).getTime(); };
+  const todayMs = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+  const days = [...new Set(RECORDS.map(e => e.day))];
+  let best = null;
+  for (const d of days){
+    const diff = Math.round((todayMs - dayMs(d)) / 86400000);
+    if (diff >= 3 && diff <= 14 && (!best || Math.abs(diff-7) < Math.abs(best.diff-7))) best = { day:d, diff };
+  }
+  if (best){
+    const rounds = RECORDS.filter(e => e.day === best.day).sort((a,b)=>a.round-b.round);
+    html += `<button class="feat-card" onclick="go('#day/${best.day}/gen')">
+      <div class="feat-label">${best.diff === 7 ? "ちょうど1週間前の相談" : best.diff + "日前の相談"}</div>
+      <div class="feat-q">${esc(rounds[0].question)}</div>
+      <div class="feat-meta">${dayLabel(best.day)} ・ ${rounds.length}往復</div>
+    </button>`;
+  }
+  html += `</div>`;
+  // 残った問い
+  const open = es.filter(e => e.open_q).reverse();
+  if (open.length){
+    html += `<div class="shelf"><div class="shelf-head">残った問い（ロボ林からの問い返し）</div>` +
+      open.map(e => `<button class="shelf-card" onclick="go('#day/${e.day}/gen')">
+        <div class="shelf-q">${esc(e.open_q)}</div>
+        <div class="shelf-meta">${dayLabel(e.day)} ・ 往復${e.round}</div>
+      </button>`).join("") + `</div>`;
+  }
+  // リンク
+  const decidedCount = es.filter(e => e.decided).length;
+  html += `<div class="links">
+    <button onclick="go('#timeline')">決まったこと<small>年表で見る（${decidedCount}件）</small></button>
+    <button onclick="go('#compare')">世代比べ<small>先代と当代の答えを並べる</small></button>
+  </div>`;
+  return html;
+}
+
 function renderList(){
   const t = tree();
   if (!t.length){ $("listBody").innerHTML = `<p class="empty">まだ記録がないよ</p>`; return; }
-  $("listBody").innerHTML = t.map((g,gi) => {
+  const memoGens = new Set(MEMOS.map(m => m.gen));
+  $("listBody").innerHTML = featHtml() + t.map((g,gi) => {
     const n = g.days.reduce((a,d)=>a+d.rounds.length,0);
     return `<section class="gen">
       <div class="gen-head">
         <span class="gen-num">${esc(g.gen)}</span>
         <span class="gen-label">世代</span>
         ${gi===0?'<span class="gen-badge">いまのロボ林</span>':''}
+        ${memoGens.has(g.gen)?`<button class="memo-btn" onclick="go('#memo/${g.gen}')">引き継ぎメモ</button>`:''}
         <span class="gen-count">${g.days.length}日・${n}往復</span>
       </div>
       <div class="days">${g.days.map(d => {
@@ -248,6 +399,34 @@ function renderList(){
       </div>
     </section>`;
   }).join("") + `<p class="list-foot">新しい世代が上にきます</p>`;
+  const sf = $("searchForm");
+  if (sf) sf.addEventListener("submit", e => {
+    e.preventDefault();
+    const q = $("searchInput").value.trim();
+    if (q) go('#results/' + encodeURIComponent(q));
+  });
+}
+
+/* ───────── 日のページ ───────── */
+let speaking = false;
+function stopSpeak(){
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  speaking = false;
+  const b = $("ttsBtn"); if (b){ b.textContent = "要約を読み上げる"; b.classList.remove("playing"); }
+}
+function toggleSpeak(rounds){
+  if (!window.speechSynthesis) return;
+  if (speaking){ stopSpeak(); return; }
+  const text = rounds.map(r => {
+    const lines = String(r.summary || '').split("\n").map(s => s.replace(/^\s*[-・]\s*/, "").trim()).filter(Boolean);
+    return `往復${r.round}。` + lines.join("。");
+  }).join(" ");
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "ja-JP";
+  u.onend = stopSpeak; u.onerror = stopSpeak;
+  speechSynthesis.speak(u);
+  speaking = true;
+  const b = $("ttsBtn"); if (b){ b.textContent = "読み上げを止める"; b.classList.add("playing"); }
 }
 
 function renderDay(dayKey){
@@ -268,12 +447,13 @@ function renderDay(dayKey){
         <div class="a-card">${md(r.answer)}</div>
       </div>`).join("");
   } else {
-    $("readBody").innerHTML = d.rounds.map(r => `
+    $("readBody").innerHTML = `<div class="tts-row"><button class="tts-btn" id="ttsBtn">要約を読み上げる</button></div>` + d.rounds.map(r => `
       <article class="sum-card">
         <div class="sum-top"><span class="sum-no">往復 ${r.round}</span></div>
         <p class="sum-q">${esc(r.question)}</p>
         ${sumList(r.summary)}
       </article>`).join("") + `<p class="sum-by">モコがまとめました</p>`;
+    $("ttsBtn").addEventListener("click", () => toggleSpeak(d.rounds));
   }
 
   const newer = all[i-1], older = all[i+1];
@@ -283,9 +463,78 @@ function renderDay(dayKey){
     `<button class="next" ${newer?`onclick="go('#day/${newer.day}/${state.tab}')"`:"disabled"}><small>次の日 ›</small><span>${newer?lab(newer):"—"}</span></button>`;
 }
 
+/* ───────── 検索結果 ───────── */
+function renderResults(q){
+  const terms = q.split(/[\s　]+/).filter(Boolean).map(s => s.toLowerCase());
+  const hits = sortedEntries().filter(e => {
+    const hay = (e.question + "\n" + e.answer + "\n" + e.summary).toLowerCase();
+    return terms.every(t => hay.includes(t));
+  }).reverse();
+  $("resultsBody").innerHTML = `<p class="feat-meta" style="margin-bottom:6px">「${esc(q)}」の結果：${hits.length}件</p>` +
+    (hits.length ? hits.map(e => {
+      const src = String(e.summary || e.answer || '').replace(/\n+/g, " ");
+      return `<button class="res-item" onclick="go('#day/${e.day}/gen')">
+        <div class="res-meta">${dayLabel(e.day)} ・ 往復${e.round} ・ ${esc(e.gen)}世代</div>
+        <div class="res-q">${esc(e.question)}</div>
+        <div class="res-snip">${esc(src)}</div>
+      </button>`;
+    }).join("") : `<p class="empty">見つからなかった</p>`);
+}
+
+/* ───────── 年表 ───────── */
+function renderTimeline(){
+  const items = sortedEntries().filter(e => e.decided);
+  $("timelineBody").innerHTML = items.length ? items.map(e => `
+    <div class="tl-item">
+      <div class="tl-date">${dayLabel(e.day)} ・ ${esc(e.gen)}世代 ・ 往復${e.round}</div>
+      <div class="tl-body">${esc(e.decided)}</div>
+    </div>`).join("") : `<p class="empty">まだ「決まったこと」はないよ</p>`;
+}
+
+/* ───────── 世代比べ ───────── */
+function bigrams(s){
+  const t = String(s || '').replace(/[\s、。・「」『』（）()]/g, "");
+  const set = new Set();
+  for (let i = 0; i + 1 < t.length; i++) set.add(t.slice(i, i+2));
+  return set;
+}
+function renderCompare(){
+  const gens = [...new Set(RECORDS.map(e => e.gen))];
+  if (gens.length < 2){
+    $("compareBody").innerHTML = `<p class="empty">まだ世代が1つだけ。次のロボ林が生まれたら、同じテーマへの答えを並べて見られるようになるよ</p>`;
+    return;
+  }
+  const pairs = [];
+  const es = sortedEntries();
+  for (let i = 0; i < es.length; i++) for (let j = i+1; j < es.length; j++){
+    if (es[i].gen === es[j].gen) continue;
+    const a = bigrams(es[i].question + es[i].summary), b = bigrams(es[j].question + es[j].summary);
+    let inter = 0; for (const x of a) if (b.has(x)) inter++;
+    const jac = inter / Math.max(1, a.size + b.size - inter);
+    if (jac >= 0.12) pairs.push({ a: es[i], b: es[j], jac });
+  }
+  pairs.sort((x,y) => y.jac - x.jac);
+  $("compareBody").innerHTML = pairs.length ? pairs.slice(0, 10).map(p => `
+    <div class="cmp-pair">
+      <button class="cmp-card" onclick="go('#day/${p.a.day}/gen')"><div class="cmp-gen">${esc(p.a.gen)}世代 ・ ${dayLabel(p.a.day)}</div><div class="cmp-q">${esc(p.a.question)}</div></button>
+      <button class="cmp-card" onclick="go('#day/${p.b.day}/gen')"><div class="cmp-gen">${esc(p.b.gen)}世代 ・ ${dayLabel(p.b.day)}</div><div class="cmp-q">${esc(p.b.question)}</div></button>
+    </div>`).join("") : `<p class="empty">まだ似たテーマの相談が世代をまたいでないみたい</p>`;
+}
+
+/* ───────── 引き継ぎメモ ───────── */
+let memoText = "";
+function renderMemo(gen){
+  const m = MEMOS.find(x => x.gen === gen);
+  $("memoTitle").textContent = `${gen}世代の引き継ぎメモ`;
+  memoText = m ? m.body : "";
+  $("memoBody").textContent = memoText || "まだメモがないよ";
+}
+
+/* ───────── 画面遷移・読み込み ───────── */
 function show(id){ document.querySelectorAll(".screen").forEach(s => s.classList.toggle("on", s.id===id)); }
 function go(h){ if(location.hash===h) render(); else location.hash = h; }
 function render(){
+  stopSpeak();
   const secret = localStorage.getItem('robo_secret') || '';
   if (!secret){ show("gate"); return; }
   if (!loaded){ load(); return; }
@@ -294,6 +543,14 @@ function render(){
     const [, dayKey, tab] = h.split("/");
     state.tab = tab==="sum" ? "sum" : "gen";
     show("day"); renderDay(dayKey); window.scrollTo(0,0); return;
+  }
+  if(h.startsWith("#results/")){
+    show("results"); renderResults(decodeURIComponent(h.slice("#results/".length))); window.scrollTo(0,0); return;
+  }
+  if(h === "#timeline"){ show("timeline"); renderTimeline(); window.scrollTo(0,0); return; }
+  if(h === "#compare"){ show("compare"); renderCompare(); window.scrollTo(0,0); return; }
+  if(h.startsWith("#memo/")){
+    show("memo"); renderMemo(h.slice("#memo/".length)); window.scrollTo(0,0); return;
   }
   show("list"); renderList();
 }
@@ -306,6 +563,10 @@ async function load(){
     const r = await sb.rpc('robo_list', { p_secret: secret });
     if (r.error || !r.data || !r.data.ok) throw new Error('auth');
     RECORDS = r.data.entries || [];
+    try {
+      const m = await sb.rpc('robo_memo_list', { p_secret: secret });
+      if (!m.error && m.data && m.data.ok) MEMOS = m.data.memos || [];
+    } catch(e) { MEMOS = []; }
     loaded = true;
     $("gateErr").textContent = "";
     render();
@@ -329,8 +590,15 @@ $("gateForm").addEventListener("submit", e => {
   load();
 });
 $("refreshBtn").addEventListener("click", () => { loaded = false; load(); });
+$("memoCopy").addEventListener("click", async () => {
+  if (!memoText) return;
+  try { await navigator.clipboard.writeText(memoText); $("memoCopy").textContent = "コピーしたよ"; }
+  catch(e) { $("memoCopy").textContent = "コピーできなかった"; }
+  setTimeout(() => { $("memoCopy").textContent = "メモをコピーする"; }, 2000);
+});
 window.addEventListener("hashchange", render);
 render();
+
 </script>
 </body>
 </html>
