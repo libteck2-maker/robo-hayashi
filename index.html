@@ -141,6 +141,19 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 .shelf-card:active{opacity:.8}
 .shelf-q{font-size:14px;line-height:1.65;color:var(--ink)}
 .shelf-meta{margin-top:4px;font-size:11px;color:var(--ink-2)}
+.todo-sec{margin:18px 16px 0}
+.todo-head{font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.06em;margin:0 4px 10px}
+.todo-card{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border-radius:14px;box-shadow:0 0 0 1.5px var(--accent) inset;padding:12px 14px;margin-top:8px}
+.todo-body{flex:1;text-align:left;background:none;border:0;padding:0;cursor:pointer}
+.todo-t{font-size:15px;font-weight:600;line-height:1.6;color:var(--ink)}
+.todo-meta{margin-top:3px;font-size:11px;color:var(--ink-2)}
+.todo-done{flex:none;background:var(--accent);color:#fff;border:0;border-radius:99px;padding:8px 14px;font-size:13px;font-weight:700;cursor:pointer}
+.todo-done:active{opacity:.75}
+.todo-clear{margin:10px 4px 0;font-size:12px;color:var(--ink-2)}
+.todo-clear button{background:none;border:0;color:var(--accent);font-size:12px;font-weight:700;cursor:pointer;padding:0}
+.todo-doneitem{display:flex;gap:8px;align-items:center;margin-top:6px;font-size:13px;color:var(--ink-2)}
+.todo-doneitem .todo-t{font-size:13px;font-weight:400;text-decoration:line-through}
+.todo-undo{flex:none;background:none;border:1px solid var(--line);border-radius:99px;padding:4px 10px;font-size:11px;color:var(--ink-2);cursor:pointer}
 .links{display:flex;gap:10px;margin:22px 16px 0}
 .links button{flex:1;min-height:52px;border-radius:14px;background:var(--surface);box-shadow:0 0 0 1px var(--line) inset;font-size:14px;font-weight:700;padding:10px}
 .links button small{display:block;font-size:11px;font-weight:500;color:var(--ink-3);margin-top:2px}
@@ -327,6 +340,20 @@ function featHtml(){
   const es = sortedEntries();
   if (!es.length) return "";
   let html = `<form class="search-bar" id="searchForm"><input id="searchInput" type="search" placeholder="言葉で探す（問い・回答・要約）" enterkeyhint="search"><button type="submit">探す</button></form>`;
+  // やるべきこと（トップ）
+  const todos = es.filter(e => e.todo);
+  const openTodos = todos.filter(e => !e.todo_done).reverse();
+  const doneTodos = todos.filter(e => e.todo_done).reverse();
+  if (openTodos.length || doneTodos.length){
+    html += `<div class="todo-sec"><div class="todo-head">やるべきこと</div>` +
+      (openTodos.length ? openTodos.map(e => `<div class="todo-card">
+        <button class="todo-body" onclick="go('#day/${e.day}/gen')"><div class="todo-t">${esc(e.todo)}</div><div class="todo-meta">${dayLabel(e.day)} ・ 往復${e.round}</div></button>
+        <button class="todo-done" onclick="todoDone('${e.id}')">できた</button>
+      </div>`).join("") : `<div class="todo-clear">いまのやることは全部片付いてる</div>`) +
+      (doneTodos.length ? `<div class="todo-clear">済んだやること ${doneTodos.length}件 <button onclick="toggleDoneTodos(this)">見る</button></div><div id="doneTodos" style="display:none">` +
+        doneTodos.map(e => `<div class="todo-doneitem"><span class="todo-t" style="flex:1">${esc(e.todo)}</span><button class="todo-undo" onclick="todoDone('${e.id}', true)">戻す</button></div>`).join("") + `</div>` : "") +
+      `</div>`;
+  }
   html += `<div class="feat">`;
   // 今日の1枚：日付で決まる1件
   const now = new Date();
@@ -371,6 +398,27 @@ function featHtml(){
     <button onclick="go('#compare')">世代比べ<small>先代と当代の答えを並べる</small></button>
   </div>`;
   return html;
+}
+
+async function todoDone(id, undo){
+  const secret = localStorage.getItem('robo_secret') || '';
+  const e = RECORDS.find(x => x.id === id);
+  if (e) e.todo_done = !undo;
+  renderList();
+  try {
+    const r = await sb.rpc('robo_set_todo_done', { p_secret: secret, p_id: id, p_done: !undo });
+    if (r.error || !r.data || !r.data.ok) throw new Error('ng');
+  } catch(err) {
+    if (e) e.todo_done = !!undo;
+    renderList();
+  }
+}
+function toggleDoneTodos(btn){
+  const d = document.getElementById('doneTodos');
+  if (!d) return;
+  const open = d.style.display !== 'none';
+  d.style.display = open ? 'none' : 'block';
+  btn.textContent = open ? '見る' : '閉じる';
 }
 
 function renderList(){
