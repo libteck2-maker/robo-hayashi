@@ -187,6 +187,56 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 .tts-btn{font-size:13px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:8px 14px;border-radius:99px}
 .tts-btn.playing{color:#fff;background:var(--accent)}
 
+/* ───────── ふりかえり（夜の書斎・選定の間） ───────── */
+.rv-entry{display:block;width:100%;text-align:left;background:#1B1815;color:#F3EDDF;border-radius:var(--radius);padding:16px 18px;margin-top:16px;box-shadow:0 2px 14px rgba(27,24,21,.25)}
+.rv-entry:active{opacity:.88}
+.rv-entry-label{font-size:11px;font-weight:700;color:#D8A24A;letter-spacing:.14em}
+.rv-entry-main{margin-top:6px;font-size:17px;font-weight:700;line-height:1.5}
+.rv-entry-sub{margin-top:4px;font-size:12.5px;color:#B9AF99;line-height:1.6}
+.rv-entry.done{background:#E9E6DD;color:var(--ink-2);box-shadow:0 0 0 1px var(--line) inset}
+.rv-entry.done .rv-entry-label{color:var(--ink-3)}
+.rv-entry.done .rv-entry-main{font-size:15px}
+.rv-entry.done .rv-entry-sub{color:var(--ink-3)}
+
+#review{background:#1B1815;color:#F3EDDF}
+#review .top{background:rgba(27,24,21,.94);backdrop-filter:saturate(1.2) blur(12px);-webkit-backdrop-filter:saturate(1.2) blur(12px)}
+#review .top-title{color:#F3EDDF;font-size:17px}
+#review .icon-btn{color:#CFC6B2}
+.rv-progress{height:3px;background:#3A352C;margin:0 20px;border-radius:99px;overflow:hidden}
+.rv-progress i{display:block;height:100%;background:#C73E2C;border-radius:99px;transition:width .35s ease}
+.rv-count{padding:8px 20px 0;font-size:12px;color:#B9AF99;letter-spacing:.06em;display:flex;justify-content:space-between}
+.rv-stage{padding:18px 16px 8px}
+.rv-card{position:relative;background:#FBF6E9;color:#26221C;border-radius:10px;padding:26px 22px 24px;box-shadow:0 14px 34px rgba(0,0,0,.45);overflow:hidden}
+.rv-watermark{position:absolute;right:6px;top:-24px;font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:120px;font-weight:600;color:rgba(38,34,28,.06);line-height:1;pointer-events:none}
+.rv-meta{font-size:12px;font-weight:700;color:#A03A2A;letter-spacing:.1em}
+.rv-q{margin-top:10px;font-size:13.5px;line-height:1.7;color:#6B6252;padding-left:10px;border-left:2px solid #E3D9BE}
+.rv-sum{margin-top:14px;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif}
+.rv-sum .sum-list > li{font-size:16.5px;line-height:1.85}
+.rv-sum .sum-list > li::before{background:#A03A2A}
+.rv-sum .sum-list ul li{font-family:var(--font);font-size:13.5px;color:#6B6252}
+.rv-block{margin-top:16px;border-top:1px dashed #D9CEAC;padding-top:12px}
+.rv-block-label{font-size:11px;font-weight:700;letter-spacing:.12em;color:#A03A2A}
+.rv-block-body{margin-top:5px;font-size:14.5px;line-height:1.75;white-space:pre-wrap}
+.rv-block.ask .rv-block-label{color:#8A6D1F}
+.rv-todo-strip{margin-top:16px;background:#F6E8C8;border:1.5px solid #D8A24A;border-radius:8px;padding:12px 14px}
+.rv-todo-strip .rv-block-label{color:#8A6D1F}
+.rv-todo-strip .rv-block-body{font-weight:700;font-size:15.5px;margin-top:3px}
+.rv-stamp{position:absolute;right:18px;bottom:16px;width:74px;height:74px;border:3.5px solid #C73E2C;border-radius:50%;color:#C73E2C;display:grid;place-items:center;font-size:21px;font-weight:800;letter-spacing:.18em;text-indent:.18em;transform:rotate(-13deg) scale(2.6);opacity:0;pointer-events:none;background:rgba(251,246,233,.55)}
+.rv-stamp.pop{animation:stampIn .38s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes stampIn{to{transform:rotate(-13deg) scale(1);opacity:.92}}
+.rv-actions{position:sticky;bottom:0;padding:14px 16px calc(18px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#1B1815 26%);display:grid;gap:10px}
+.rv-btn{min-height:58px;border-radius:14px;font-size:16.5px;font-weight:700;letter-spacing:.04em}
+.rv-btn:active{opacity:.85}
+.rv-btn.pick{background:#C73E2C;color:#FFF7EA;box-shadow:0 6px 18px rgba(199,62,44,.35)}
+.rv-btn.pin{background:#D8A24A;color:#2A2118}
+.rv-btn.pass{background:transparent;color:#CFC6B2;box-shadow:0 0 0 1.5px #4A4438 inset}
+.rv-btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rv-finish{padding:56px 28px;text-align:center}
+.rv-finish-mark{width:84px;height:84px;margin:0 auto;border:3.5px solid #C73E2C;border-radius:50%;color:#C73E2C;display:grid;place-items:center;font-size:24px;font-weight:800;letter-spacing:.18em;text-indent:.18em;transform:rotate(-13deg);opacity:.92}
+.rv-finish h2{margin-top:26px;font-size:21px;font-weight:700;line-height:1.5}
+.rv-finish p{margin-top:10px;font-size:14px;line-height:1.8;color:#B9AF99}
+.rv-finish .rv-btn{margin-top:30px;width:100%;background:#F3EDDF;color:#1B1815}
+
 </style>
 </head>
 <body>
@@ -290,6 +340,20 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
     </div>
   </section>
 
+  <section id="review" class="screen">
+    <header class="top">
+      <div class="top-row" style="padding-left:6px">
+        <button class="icon-btn" aria-label="一覧へ" onclick="go('#list')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <div class="top-title">ふりかえり</div>
+      </div>
+      <div class="rv-progress"><i id="rvBar" style="width:0%"></i></div>
+      <div class="rv-count"><span id="rvDay"></span><span id="rvPos"></span></div>
+    </header>
+    <div id="rvBody"></div>
+  </section>
+
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
@@ -354,8 +418,23 @@ function featHtml(){
   const es = sortedEntries();
   if (!es.length) return "";
   let html = `<form class="search-bar" id="searchForm"><input id="searchInput" type="search" placeholder="言葉で探す（問い・回答・要約）" enterkeyhint="search"><button type="submit">探す</button></form>`;
-  // やるべきこと（トップ）
-  const todos = es.filter(e => e.todo);
+  // ふりかえり（未選定の往復を流し見して、本人が選ぶ）
+  const pending = es.filter(e => !e.review);
+  if (pending.length){
+    html += `<button class="rv-entry" onclick="go('#review')">
+      <div class="rv-entry-label">ふりかえり</div>
+      <div class="rv-entry-main">まだ選んでない相談が ${pending.length} 件</div>
+      <div class="rv-entry-sub">${dayLabel(pending[0].day)}の分から、要約を流し見して「やること」を選ぶ</div>
+    </button>`;
+  } else {
+    html += `<div class="rv-entry done">
+      <div class="rv-entry-label">ふりかえり</div>
+      <div class="rv-entry-main">ぜんぶ選び終わってる</div>
+      <div class="rv-entry-sub">新しい相談が来たら、ここに溜まるよ</div>
+    </div>`;
+  }
+  // やるべきこと（トップ）：ふりかえりで本人が選んだものだけ出す
+  const todos = es.filter(e => e.todo && (e.review === 'picked' || e.todo_done));
   const openTodos = todos.filter(e => !e.todo_done).reverse();
   const doneTodos = todos.filter(e => e.todo_done).reverse();
   if (openTodos.length || doneTodos.length){
@@ -403,8 +482,8 @@ function featHtml(){
         <div class="shelf-q">${esc(e.open_q)}</div>
         <div class="shelf-meta">${dayLabel(e.day)} ・ 往復${e.round}</div>
       </button>`;
-  const pinned = open.filter(e => e.open_q.includes("後で答える"));
-  const rest = open.filter(e => !e.open_q.includes("後で答える"));
+  const pinned = open.filter(e => e.open_q.includes("後で答える") || e.q_pin);
+  const rest = open.filter(e => !(e.open_q.includes("後で答える") || e.q_pin));
   if (pinned.length){
     html += `<div class="shelf"><div class="shelf-head">あとで答える問い</div>` + pinned.map(qCard).join("") + `</div>`;
   }
@@ -599,6 +678,79 @@ function renderMemo(gen){
   $("memoBody").textContent = memoText || "まだメモがないよ";
 }
 
+/* ───────── ふりかえり（選定） ───────── */
+let rvPicked = 0, rvPinned = 0, rvBusy = false, rvWasOpen = false;
+const rvQueue = () => sortedEntries().filter(e => !e.review);
+
+function renderReview(){
+  const q = rvQueue();
+  const doneN = RECORDS.filter(e => e.review === 'picked' || e.review === 'passed').length;
+  const scope = doneN + q.length;
+  $("rvBar").style.width = scope ? Math.round(doneN / scope * 100) + "%" : "100%";
+  if (!q.length){
+    $("rvDay").textContent = "";
+    $("rvPos").textContent = "";
+    $("rvBody").innerHTML = `<div class="rv-finish">
+      <div class="rv-finish-mark">済</div>
+      <h2>ぜんぶ見終わった</h2>
+      <p>${rvPicked ? `やることに選んだのは ${rvPicked} 件。` : ""}${rvPinned ? `あとで答える問いに上げたのは ${rvPinned} 件。` : ""}${(!rvPicked && !rvPinned) ? "今回は選んだものはなし。" : ""}<br>選んだやることは、一覧のいちばん上に出てるよ。</p>
+      <button class="rv-btn" onclick="go('#list')">一覧へ戻る</button>
+    </div>`;
+    return;
+  }
+  const e = q[0];
+  const sameDay = q.filter(x => x.day === e.day);
+  const dayAll = RECORDS.filter(x => x.day === e.day);
+  const dayDone = dayAll.filter(x => x.review).length;
+  $("rvDay").textContent = `${dayLabel(e.day)} ・ 往復${e.round}`;
+  $("rvPos").textContent = `この日 ${dayDone + 1}/${dayAll.length} ・ 残り ${q.length} 件`;
+  const blocks =
+    (e.decided ? `<div class="rv-block"><div class="rv-block-label">決まったこと</div><div class="rv-block-body">${esc(e.decided)}</div></div>` : "") +
+    (e.open_q ? `<div class="rv-block ask"><div class="rv-block-label">ロボ林からの問い</div><div class="rv-block-body">${esc(e.open_q)}</div></div>` : "") +
+    (e.todo ? `<div class="rv-todo-strip"><div class="rv-block-label">やること候補</div><div class="rv-block-body">${esc(e.todo)}</div></div>` : "");
+  let actions = "";
+  if (e.todo) actions += `<button class="rv-btn pick" onclick="rvAct('${e.id}','pick')">やることにする</button>`;
+  if (e.open_q) actions += `<div class="rv-btn-row"><button class="rv-btn pin" onclick="rvAct('${e.id}','pin')">あとで答える</button><button class="rv-btn pass" onclick="rvAct('${e.id}','pass')">流す</button></div>`;
+  else actions += `<button class="rv-btn pass" onclick="rvAct('${e.id}','pass')">${e.todo ? "流す" : "読んだ、次へ"}</button>`;
+  $("rvBody").innerHTML = `<div class="rv-stage">
+    <article class="rv-card">
+      <div class="rv-watermark">${e.round}</div>
+      <div class="rv-meta">${dayLabel(e.day)} ・ 往復 ${e.round} ・ ${esc(e.gen)}世代</div>
+      <p class="rv-q">${esc(e.question)}</p>
+      <div class="rv-sum">${sumList(e.summary)}</div>
+      ${blocks}
+      <div class="rv-stamp" id="rvStamp">やる</div>
+    </article>
+  </div>
+  <div class="rv-actions">${actions}</div>`;
+}
+
+async function rvAct(id, kind){
+  if (rvBusy) return;
+  const e = RECORDS.find(x => x.id === id);
+  if (!e) return;
+  rvBusy = true;
+  const secret = localStorage.getItem('robo_secret') || '';
+  const prevReview = e.review, prevPin = e.q_pin;
+  const stamp = $("rvStamp");
+  if (kind === 'pick'){ e.review = 'picked'; rvPicked++; if (stamp){ stamp.textContent = "やる"; stamp.classList.add("pop"); } }
+  if (kind === 'pin'){ e.q_pin = true; e.review = 'passed'; rvPinned++; if (stamp){ stamp.textContent = "問い"; stamp.classList.add("pop"); } }
+  if (kind === 'pass'){ e.review = 'passed'; }
+  try {
+    if (kind === 'pin'){
+      const r1 = await sb.rpc('robo_set_q_pin', { p_secret: secret, p_id: id, p_pin: true });
+      if (r1.error || !r1.data || !r1.data.ok) throw new Error('ng');
+    }
+    const r = await sb.rpc('robo_set_review', { p_secret: secret, p_id: id, p_review: kind === 'pick' ? 'picked' : 'passed' });
+    if (r.error || !r.data || !r.data.ok) throw new Error('ng');
+  } catch(err) {
+    e.review = prevReview; e.q_pin = prevPin;
+    if (kind === 'pick') rvPicked--;
+    if (kind === 'pin') rvPinned--;
+  }
+  setTimeout(() => { rvBusy = false; renderReview(); }, kind === 'pass' ? 80 : 460);
+}
+
 /* ───────── 画面遷移・読み込み ───────── */
 function show(id){ document.querySelectorAll(".screen").forEach(s => s.classList.toggle("on", s.id===id)); }
 function go(h){ if(location.hash===h) render(); else location.hash = h; }
@@ -616,6 +768,12 @@ function render(){
   if(h.startsWith("#results/")){
     show("results"); renderResults(decodeURIComponent(h.slice("#results/".length))); window.scrollTo(0,0); return;
   }
+  if(h === "#review"){
+    if (!rvWasOpen){ rvPicked = 0; rvPinned = 0; }
+    rvWasOpen = true;
+    show("review"); renderReview(); window.scrollTo(0,0); return;
+  }
+  rvWasOpen = false;
   if(h === "#timeline"){ show("timeline"); renderTimeline(); window.scrollTo(0,0); return; }
   if(h === "#compare"){ show("compare"); renderCompare(); window.scrollTo(0,0); return; }
   if(h.startsWith("#memo/")){
