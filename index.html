@@ -218,6 +218,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 .rv-block-label{font-size:11px;font-weight:700;letter-spacing:.12em;color:#A03A2A}
 .rv-block-body{margin-top:5px;font-size:14.5px;line-height:1.75;white-space:pre-wrap}
 .rv-block.ask .rv-block-label{color:#8A6D1F}
+.rv-more{margin-top:16px;font-size:13.5px;font-weight:700;color:#A03A2A;text-decoration:underline;text-underline-offset:3px;padding:4px 0}
+.rv-full{margin-top:10px;border-top:1px dashed #D9CEAC;padding-top:12px;font-size:15px;line-height:1.9;letter-spacing:.01em;word-break:break-word}
+.rv-full p + p,.rv-full p + ul,.rv-full ul + p,.rv-full ol + p,.rv-full p + ol{margin-top:.9em}
+.rv-full ul,.rv-full ol{padding-left:1.3em}
+.rv-full li{margin:.25em 0}
+.rv-full strong{font-weight:700;background:linear-gradient(transparent 62%,var(--mark) 62%)}
 .rv-todo-strip{margin-top:16px;background:#F6E8C8;border:1.5px solid #D8A24A;border-radius:8px;padding:12px 14px}
 .rv-todo-strip .rv-block-label{color:#8A6D1F}
 .rv-todo-strip .rv-block-body{font-weight:700;font-size:15.5px;margin-top:3px}
@@ -719,10 +725,20 @@ function renderReview(){
       <p class="rv-q">${esc(e.question)}</p>
       <div class="rv-sum">${sumList(e.summary)}</div>
       ${blocks}
+      <button class="rv-more" id="rvMore" onclick="rvToggleFull()">くわしく見る（ロボ林の原文）</button>
+      <div class="rv-full" id="rvFull" hidden>${md(e.answer)}</div>
       <div class="rv-stamp" id="rvStamp">やる</div>
     </article>
   </div>
   <div class="rv-actions">${actions}</div>`;
+}
+
+function rvToggleFull(){
+  const f = $("rvFull"), b = $("rvMore");
+  if (!f || !b) return;
+  const open = f.hidden;
+  f.hidden = !open;
+  b.textContent = open ? "とじる" : "くわしく見る（ロボ林の原文）";
 }
 
 async function rvAct(id, kind){
