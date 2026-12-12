@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F7F6F2">
+<meta name="theme-color" content="#F3EAD3">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 <meta name="apple-mobile-web-app-title" content="ロボ林">
@@ -243,6 +243,78 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 .rv-finish p{margin-top:10px;font-size:14px;line-height:1.8;color:#B9AF99}
 .rv-finish .rv-btn{margin-top:30px;width:100%;background:#F3EDDF;color:#1B1815}
 
+
+<style>
+/* ── クレイルーム ── */
+:root{
+  --bg:#F3EAD3; --surface:#FFFBF0; --ink:#3B2D20; --ink-2:#7A6753; --ink-3:#A68F74;
+  --line:#E4D5B8; --accent:#C4502F; --accent-soft:#F9E8D2; --mark:#FFE9A8; --radius:22px;
+}
+html,body{background:#F3EAD3}
+body{background-image:linear-gradient(rgba(248,240,220,.90), rgba(243,234,211,.95)), url("assets/clay-wall.jpg");background-size:auto, 360px 360px}
+.top{background:rgba(248,241,222,.94)}
+.search-bar input{background:#FFFBF0;border:2px solid #E4D5B8;box-shadow:inset 0 2px 4px rgba(122,90,50,.10)}
+.search-bar button{background:#3B2D20;box-shadow:0 3px 0 #241A10}
+.todo-card,.feat-card,.days,.shelf-card,.link-card,.decided-card,.q-toggle,.shelf-toggle{
+  background:#FFFBF0;border:2px solid #E7D3AC;
+  box-shadow:0 3px 0 #E7D3AC, 0 12px 22px rgba(122,90,50,.10);
+}
+.todo-done{background:linear-gradient(180deg,#D9603B,#C4502F);box-shadow:0 4px 0 #8F3520, 0 8px 14px rgba(143,53,32,.25);border-radius:58% 42% 55% 45% / 52% 55% 45% 48%}
+.todo-done:active{transform:translateY(3px) scale(1.04,.92);box-shadow:0 1px 0 #8F3520;opacity:1}
+.feat-label,.todo-head,.shelf-head{color:#C4502F}
+.gen-head{background:transparent}
+.day:active,.shelf-card:active,.feat-card:active{background:#FFF3DC}
+button,.day,.shelf-card,.feat-card,.link-card,.q-toggle,.seg button{transition:transform .16s cubic-bezier(.34,1.8,.5,1), box-shadow .16s ease, background .16s ease}
+.day:active,.shelf-card:active,.feat-card:active,.link-card:active{transform:scale(.98,.965) translateY(2px)}
+.search-bar button:active,.btn-primary:active,.copy-btn:active{transform:translateY(3px) scale(.99,.97);box-shadow:0 0 0 #241A10}
+.icon-btn:active{transform:scale(.88)}
+.seg button.on{background:#C4502F;color:#FFF6E6;box-shadow:0 3px 0 #8F3520}
+.seg{background:#EFE3C6;box-shadow:inset 0 2px 5px rgba(122,90,50,.18)}
+.squish{animation:squishA .45s cubic-bezier(.34,1.8,.5,1)}
+@keyframes squishA{0%{transform:scale(1,1)}35%{transform:scale(1.02,.945)}65%{transform:scale(.995,1.008)}100%{transform:scale(1,1)}}
+.rv-entry{background:linear-gradient(160deg,#54402A,#3A2B1A);border:2px solid #6B543A;box-shadow:0 4px 0 #2A1D0F,0 14px 24px rgba(58,43,26,.35)}
+.rv-entry:active{transform:translateY(3px) scale(.995,.98);box-shadow:0 1px 0 #2A1D0F}
+.rv-progress{overflow:visible}
+.rv-progress i{position:relative;border-radius:99px}
+.rv-progress i::after{content:"";position:absolute;right:-3px;top:50%;width:11px;height:11px;background:#7D9B4E;border-radius:70% 30% 65% 35%;transform:translateY(-50%) rotate(38deg);box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.rv-btn.pick:active{transform:translateY(3px) scale(1.02,.95);box-shadow:0 1px 0 #7E2415}
+.rv-btn.pin:active{transform:translateY(3px) scale(1.02,.95);box-shadow:0 1px 0 #9A742A}
+.rv-btn.pass:active{transform:translateY(2px) scale(.99,.97)}
+/* 部屋 */
+#roomWrap{position:relative;margin:8px 12px 2px;border-radius:24px;overflow:hidden;border:3px solid #D9BE8C;box-shadow:0 5px 0 #D9BE8C, 0 16px 28px rgba(122,90,50,.22);height:min(124vw,540px)}
+#roomImg{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block;transition:transform 1s cubic-bezier(.6,.05,.2,1), filter 1s}
+#roomWrap.zoom-board #roomImg{transform:scale(2.1);transform-origin:63% 26%;filter:brightness(.6)}
+#roomWrap.zoom-sofa #roomImg{transform:scale(2.0);transform-origin:84% 62%;filter:brightness(.6)}
+#roomWrap.zoom-shelf #roomImg{transform:scale(2.0);transform-origin:11% 38%;filter:brightness(.6)}
+.spot{position:absolute;border:0;background:none;cursor:pointer;z-index:5;-webkit-tap-highlight-color:transparent}
+.spot .tag{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%) rotate(-2deg);background:#FFFBF0;color:#5A4028;font-size:12px;font-weight:700;letter-spacing:.04em;padding:5px 11px;border-radius:4px;box-shadow:0 3px 0 #D9BE8C,0 8px 14px rgba(40,25,5,.35);white-space:nowrap}
+.spot .dot{position:absolute;left:50%;top:46%;width:13px;height:13px;margin:-6px;border-radius:50%;background:rgba(255,246,220,.92);box-shadow:0 0 0 0 rgba(255,246,220,.55);animation:spotPulse 2.4s infinite}
+@keyframes spotPulse{0%{box-shadow:0 0 0 0 rgba(255,246,220,.5)}70%{box-shadow:0 0 0 15px rgba(255,246,220,0)}100%{box-shadow:0 0 0 0 rgba(255,246,220,0)}}
+.spot .bdg{position:absolute;top:2px;right:2px;min-width:24px;height:24px;padding:0 6px;border-radius:99px;background:#C73E2C;color:#FFF6E6;font-size:13px;font-weight:800;display:grid;place-items:center;box-shadow:0 3px 6px rgba(60,20,0,.4);border:2px solid #FFFBF0}
+#roomWrap[class*="zoom"] .spot{pointer-events:none}
+#roomWrap[class*="zoom"] .spot .tag,#roomWrap[class*="zoom"] .spot .dot{opacity:0;transition:opacity .3s}
+/* 部屋のパネル（下から出る寄り画面） */
+.room-panel{position:fixed;left:0;right:0;bottom:0;z-index:60;max-height:76%;overflow-y:auto;padding:18px 18px calc(env(safe-area-inset-bottom,0px) + 22px);transform:translateY(106%);transition:transform .6s cubic-bezier(.6,.05,.2,1) .3s;border-radius:26px 26px 0 0;max-width:480px;margin:0 auto}
+.room-panel.on{transform:translateY(0)}
+.room-panel h2{font-size:16px;letter-spacing:.06em;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.room-panel .back{margin-left:auto;font-size:13px;font-weight:700;border:0;background:rgba(0,0,0,.14);color:inherit;padding:8px 14px;border-radius:99px;cursor:pointer}
+#rp-board{background:linear-gradient(180deg,#B98A56,#A5793F);color:#3B2A12;box-shadow:0 -12px 30px rgba(0,0,0,.4)}
+#rp-board .notes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#rp-board .note{position:relative;background:#FFF6D8;border-radius:3px;padding:26px 12px 12px;min-height:104px;box-shadow:0 6px 12px rgba(60,35,0,.3)}
+#rp-board .note:nth-child(odd){transform:rotate(-1.6deg)}
+#rp-board .note:nth-child(even){transform:rotate(1.3deg);background:#F2F7DC}
+#rp-board .note .pin{position:absolute;top:7px;left:50%;margin-left:-8px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FF9D8A,#C73E2C);box-shadow:0 3px 4px rgba(0,0,0,.3)}
+#rp-board .note .nt{font-size:13.5px;line-height:1.65;font-weight:600}
+#rp-board .note .nm{margin-top:4px;font-size:11px;color:#8A6D3F}
+#rp-board .note button{margin-top:8px;border:0;background:#C4502F;color:#FFF3E0;font-weight:800;font-size:12.5px;padding:7px 14px;border-radius:55% 45% 52% 48%/52% 55% 45% 48%;box-shadow:0 3px 0 #8F3520;cursor:pointer}
+#rp-board .note button:active{transform:translateY(2px);box-shadow:0 1px 0 #8F3520}
+#rp-board .note .stamp{position:absolute;right:8px;bottom:8px;width:44px;height:44px;border:3px solid #C73E2C;border-radius:48% 52% 55% 45%;color:#C73E2C;font-family:"Hiragino Mincho ProN",serif;font-weight:700;font-size:20px;display:grid;place-items:center;transform:rotate(-14deg) scale(2.2);opacity:0;pointer-events:none}
+#rp-board .note.stamped .stamp{animation:noteStamp .38s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes noteStamp{0%{opacity:0;transform:rotate(-14deg) scale(2.2)}70%{opacity:1;transform:rotate(-14deg) scale(.94)}100%{opacity:1;transform:rotate(-14deg) scale(1)}}
+#rp-board .board-foot{margin-top:12px;font-size:12.5px;color:#5A4028}
+#rp-sofa{background:linear-gradient(180deg,#C65A41,#B04A33);color:#FFF3E4;box-shadow:0 -12px 30px rgba(0,0,0,.4)}
+#rp-sofa .feat-card{background:rgba(255,251,240,.96);border-color:#E7D3AC;margin-top:10px;width:100%;text-align:left;color:#3B2D20}
+</style>
 </style>
 </head>
 <body>
@@ -274,7 +346,23 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
       </div>
       <div class="read-status" id="readStatus" hidden></div>
     </header>
+    <div id="roomWrap">
+      <img id="roomImg" src="assets/clay-room.jpg" alt="">
+      <button class="spot" style="left:0;top:4%;width:25%;height:68%" onclick="roomTap('shelf')"><span class="dot"></span><span class="tag">本棚</span></button>
+      <button class="spot" style="left:35%;top:8%;width:57%;height:34%" onclick="roomTap('board')"><span class="dot"></span><span class="tag">メモ</span><span class="bdg" id="bdgBoard" hidden></span></button>
+      <button class="spot" style="left:18%;top:45%;width:48%;height:29%" onclick="roomTap('book')"><span class="dot"></span><span class="tag">開いた本</span><span class="bdg" id="bdgBook" hidden></span></button>
+      <button class="spot" style="left:66%;top:44%;width:34%;height:34%" onclick="roomTap('sofa')"><span class="dot"></span><span class="tag">ロボ</span></button>
+    </div>
     <div class="list-wrap" id="listBody"></div>
+    <section class="room-panel" id="rp-board">
+      <h2>コルクボードのメモ <button class="back" onclick="closeRoomPanel()">部屋にもどる</button></h2>
+      <div class="notes" id="boardNotes"></div>
+      <div class="board-foot" id="boardFoot"></div>
+    </section>
+    <section class="room-panel" id="rp-sofa">
+      <h2>ソファのロボ <button class="back" onclick="closeRoomPanel()">部屋にもどる</button></h2>
+      <div id="sofaBody"></div>
+    </section>
   </section>
 
   <section id="day" class="screen">
@@ -424,63 +512,6 @@ function featHtml(){
   const es = sortedEntries();
   if (!es.length) return "";
   let html = `<form class="search-bar" id="searchForm"><input id="searchInput" type="search" placeholder="言葉で探す（問い・回答・要約）" enterkeyhint="search"><button type="submit">探す</button></form>`;
-  // ふりかえり（未選定の往復を流し見して、本人が選ぶ）
-  const pending = es.filter(e => !e.review);
-  if (pending.length){
-    html += `<button class="rv-entry" onclick="go('#review')">
-      <div class="rv-entry-label">ふりかえり</div>
-      <div class="rv-entry-main">まだ選んでない相談が ${pending.length} 件</div>
-      <div class="rv-entry-sub">${dayLabel(pending[0].day)}の分から、要約を流し見して「やること」を選ぶ</div>
-    </button>`;
-  } else {
-    html += `<div class="rv-entry done">
-      <div class="rv-entry-label">ふりかえり</div>
-      <div class="rv-entry-main">ぜんぶ選び終わってる</div>
-      <div class="rv-entry-sub">新しい相談が来たら、ここに溜まるよ</div>
-    </div>`;
-  }
-  // やるべきこと（トップ）：ふりかえりで本人が選んだものだけ出す
-  const todos = es.filter(e => e.todo && (e.review === 'picked' || e.todo_done));
-  const openTodos = todos.filter(e => !e.todo_done).reverse();
-  const doneTodos = todos.filter(e => e.todo_done).reverse();
-  if (openTodos.length || doneTodos.length){
-    html += `<div class="todo-sec"><div class="todo-head">やるべきこと</div>` +
-      (openTodos.length ? openTodos.map(e => `<div class="todo-card">
-        <button class="todo-body" onclick="go('#day/${e.day}/gen')"><div class="todo-t">${esc(e.todo)}</div><div class="todo-meta">${dayLabel(e.day)} ・ 往復${e.round}</div></button>
-        <button class="todo-done" onclick="todoDone('${e.id}')">できた</button>
-      </div>`).join("") : `<div class="todo-clear">いまのやることは全部片付いてる</div>`) +
-      (doneTodos.length ? `<div class="todo-clear">済んだやること ${doneTodos.length}件 <button onclick="toggleDoneTodos(this)">見る</button></div><div id="doneTodos" style="display:none">` +
-        doneTodos.map(e => `<div class="todo-doneitem"><span class="todo-t" style="flex:1">${esc(e.todo)}</span><button class="todo-undo" onclick="todoDone('${e.id}', true)">戻す</button></div>`).join("") + `</div>` : "") +
-      `</div>`;
-  }
-  html += `<div class="feat">`;
-  // 今日の1枚：日付で決まる1件
-  const now = new Date();
-  const seed = now.getFullYear()*10000 + (now.getMonth()+1)*100 + now.getDate();
-  const pick = es[seed % es.length];
-  html += `<button class="feat-card" onclick="go('#day/${pick.day}/gen')">
-    <div class="feat-label">今日の1枚</div>
-    <div class="feat-q">${esc(pick.question)}</div>
-    <div class="feat-meta">${dayLabel(pick.day)} ・ 往復${pick.round} ・ ${esc(pick.gen)}世代</div>
-  </button>`;
-  // ふりかえり：7日前にもっとも近い過去の日（3〜14日前）
-  const dayMs = dstr => { const p = parseDate(dstr); return new Date(p.y, p.m-1, p.d).getTime(); };
-  const todayMs = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
-  const days = [...new Set(RECORDS.map(e => e.day))];
-  let best = null;
-  for (const d of days){
-    const diff = Math.round((todayMs - dayMs(d)) / 86400000);
-    if (diff >= 3 && diff <= 14 && (!best || Math.abs(diff-7) < Math.abs(best.diff-7))) best = { day:d, diff };
-  }
-  if (best){
-    const rounds = RECORDS.filter(e => e.day === best.day).sort((a,b)=>a.round-b.round);
-    html += `<button class="feat-card" onclick="go('#day/${best.day}/gen')">
-      <div class="feat-label">${best.diff === 7 ? "ちょうど1週間前の相談" : best.diff + "日前の相談"}</div>
-      <div class="feat-q">${esc(rounds[0].question)}</div>
-      <div class="feat-meta">${dayLabel(best.day)} ・ ${rounds.length}往復</div>
-    </button>`;
-  }
-  html += `</div>`;
   // 残った問い：ロボ林は必ず問いかけで終わるので、全部を並べると埋もれる。
   // 「後で答える」と先送りしたものだけ常時表示し、残りは件数だけ出して開いた時だけ並べる。
   const open = es.filter(e => e.open_q).reverse();
@@ -506,7 +537,11 @@ function featHtml(){
   return html;
 }
 
-async function todoDone(id, undo){
+async function todoDone(id, undo, btn){
+  if (!undo && btn){
+    const note = btn.closest('.note');
+    if (note){ note.classList.add("stamped"); await new Promise(r => setTimeout(r, 560)); }
+  }
   const secret = localStorage.getItem('robo_secret') || '';
   const e = RECORDS.find(x => x.id === id);
   if (e) e.todo_done = !undo;
@@ -527,11 +562,81 @@ function toggleDoneTodos(btn){
   btn.textContent = open ? '見る' : '閉じる';
 }
 
+/* ───────── 部屋（ホーム） ───────── */
+function roomTap(name){
+  if (name === 'book'){ go('#review'); return; }
+  const w = $("roomWrap");
+  if (name === 'shelf'){
+    w.classList.add('zoom-shelf');
+    setTimeout(() => {
+      const g = $("genList");
+      if (g) g.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(() => w.classList.remove('zoom-shelf'), 700);
+    }, 650);
+    return;
+  }
+  w.classList.add('zoom-' + name);
+  $("rp-" + name).classList.add('on');
+}
+function closeRoomPanel(){
+  const w = $("roomWrap");
+  w.classList.remove('zoom-board', 'zoom-sofa', 'zoom-shelf');
+  document.querySelectorAll('.room-panel').forEach(p => p.classList.remove('on'));
+}
+function renderRoom(){
+  const es = sortedEntries();
+  const pending = es.filter(e => !e.review);
+  const bb = $("bdgBook");
+  if (bb){ bb.hidden = !pending.length; bb.textContent = pending.length; }
+  const todos = es.filter(e => e.todo && (e.review === 'picked' || e.todo_done));
+  const openTodos = todos.filter(e => !e.todo_done).reverse();
+  const doneTodos = todos.filter(e => e.todo_done);
+  const bd = $("bdgBoard");
+  if (bd){ bd.hidden = !openTodos.length; bd.textContent = openTodos.length; }
+  const notes = $("boardNotes");
+  if (notes){
+    notes.innerHTML = openTodos.length ? openTodos.map(e => `<div class="note"><span class="pin"></span>
+      <div class="nt">${esc(e.todo)}</div><div class="nm">${dayLabel(e.day)} ・ 往復${e.round}</div>
+      <button onclick="todoDone('${e.id}', false, this)">できた</button><span class="stamp">済</span></div>`).join("")
+      : `<div class="note"><span class="pin"></span><div class="nt">いまのやることは全部片付いてる</div></div>`;
+  }
+  const foot = $("boardFoot");
+  if (foot) foot.textContent = doneTodos.length ? `済んだメモ ${doneTodos.length}件は、棚の記録に残ってる` : "";
+  const sofa = $("sofaBody");
+  if (sofa && es.length){
+    const now = new Date();
+    const seed = now.getFullYear()*10000 + (now.getMonth()+1)*100 + now.getDate();
+    const pick = es[seed % es.length];
+    let h = `<button class="feat-card" onclick="closeRoomPanel();go('#day/${pick.day}/gen')">
+      <div class="feat-label">今日の1枚</div>
+      <div class="feat-q">${esc(pick.question)}</div>
+      <div class="feat-meta">${dayLabel(pick.day)} ・ 往復${pick.round} ・ ${esc(pick.gen)}世代</div>
+    </button>`;
+    const dayMs = dstr => { const pp = parseDate(dstr); return new Date(pp.y, pp.m-1, pp.d).getTime(); };
+    const todayMs = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    const days = [...new Set(RECORDS.map(e => e.day))];
+    let best = null;
+    for (const d of days){
+      const diff = Math.round((todayMs - dayMs(d)) / 86400000);
+      if (diff >= 3 && diff <= 14 && (!best || Math.abs(diff-7) < Math.abs(best.diff-7))) best = { day:d, diff };
+    }
+    if (best){
+      const rounds = RECORDS.filter(e => e.day === best.day).sort((a,b)=>a.round-b.round);
+      h += `<button class="feat-card" onclick="closeRoomPanel();go('#day/${best.day}/gen')">
+        <div class="feat-label">${best.diff === 7 ? "ちょうど1週間前の相談" : best.diff + "日前の相談"}</div>
+        <div class="feat-q">${esc(rounds[0].question)}</div>
+        <div class="feat-meta">${dayLabel(best.day)} ・ ${rounds.length}往復</div>
+      </button>`;
+    }
+    sofa.innerHTML = h;
+  }
+}
+
 function renderList(){
   const t = tree();
-  if (!t.length){ $("listBody").innerHTML = `<p class="empty">まだ記録がないよ</p>`; return; }
+  if (!t.length){ $("listBody").innerHTML = `<p class="empty">まだ記録がないよ</p>`; renderRoom(); return; }
   const memoGens = new Set(MEMOS.map(m => m.gen));
-  $("listBody").innerHTML = featHtml() + t.map((g,gi) => {
+  $("listBody").innerHTML = featHtml() + `<div id="genList">` + t.map((g,gi) => {
     const n = g.days.reduce((a,d)=>a+d.rounds.length,0);
     return `<section class="gen">
       <div class="gen-head">
@@ -552,7 +657,8 @@ function renderList(){
         </button>`; }).join("")}
       </div>
     </section>`;
-  }).join("") + `<p class="list-foot">新しい世代が上にきます</p>`;
+  }).join("") + `</div><p class="list-foot">新しい世代が上にきます</p>`;
+  renderRoom();
   const sf = $("searchForm");
   if (sf) sf.addEventListener("submit", e => {
     e.preventDefault();
