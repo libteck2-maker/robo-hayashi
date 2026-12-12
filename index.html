@@ -290,7 +290,8 @@ button,.day,.shelf-card,.feat-card,.link-card,.q-toggle,.seg button{transition:t
 .spot .tag{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%) rotate(-2deg);background:#FFFBF0;color:#5A4028;font-size:12px;font-weight:700;letter-spacing:.04em;padding:5px 11px;border-radius:4px;box-shadow:0 3px 0 #D9BE8C,0 8px 14px rgba(40,25,5,.35);white-space:nowrap}
 .spot .dot{position:absolute;left:50%;top:46%;width:13px;height:13px;margin:-6px;border-radius:50%;background:rgba(255,246,220,.92);box-shadow:0 0 0 0 rgba(255,246,220,.55);animation:spotPulse 2.4s infinite}
 @keyframes spotPulse{0%{box-shadow:0 0 0 0 rgba(255,246,220,.5)}70%{box-shadow:0 0 0 15px rgba(255,246,220,0)}100%{box-shadow:0 0 0 0 rgba(255,246,220,0)}}
-.spot .bdg{position:absolute;top:2px;right:2px;min-width:24px;height:24px;padding:0 6px;border-radius:99px;background:#C73E2C;color:#FFF6E6;font-size:13px;font-weight:800;display:grid;place-items:center;box-shadow:0 3px 6px rgba(60,20,0,.4);border:2px solid #FFFBF0}
+.spot .bdg{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);min-width:24px;height:24px;padding:0 6px;border-radius:99px;background:#C73E2C;color:#FFF6E6;font-size:13px;font-weight:800;display:grid;place-items:center;box-shadow:0 3px 6px rgba(60,20,0,.4);border:2px solid #FFFBF0}
+.spot.tag-top .tag{bottom:auto;top:-8px}
 #roomWrap[class*="zoom"] .spot{pointer-events:none}
 #roomWrap[class*="zoom"] .spot .tag,#roomWrap[class*="zoom"] .spot .dot{opacity:0;transition:opacity .3s}
 /* 部屋のパネル（下から出る寄り画面） */
@@ -314,6 +315,23 @@ button,.day,.shelf-card,.feat-card,.link-card,.q-toggle,.seg button{transition:t
 #rp-board .board-foot{margin-top:12px;font-size:12.5px;color:#5A4028}
 #rp-sofa{background:linear-gradient(180deg,#C65A41,#B04A33);color:#FFF3E4;box-shadow:0 -12px 30px rgba(0,0,0,.4)}
 #rp-sofa .feat-card{background:rgba(255,251,240,.96);border-color:#E7D3AC;margin-top:10px;width:100%;text-align:left;color:#3B2D20}
+/* ── ふりかえり＝机の上の開いた本 ── */
+#review{background:linear-gradient(rgba(66,45,20,.90), rgba(46,31,14,.95)), url("assets/clay-wall.jpg");background-size:auto, 360px 360px;color:#F6ECD4}
+#review .rv-progress{height:12px;background:rgba(20,12,4,.5);border:1px solid rgba(255,240,200,.18);box-shadow:inset 0 2px 4px rgba(0,0,0,.5);margin:0 20px}
+#review .rv-progress i{background:linear-gradient(180deg,#D9603B,#B23A22)}
+.rv-card{background:linear-gradient(90deg,#F1E3C0 0%,#FBF6E9 16%,#FBF6E9 84%,#EDDCB2 100%);border-radius:8px 16px 16px 8px;transform:rotate(-.4deg);box-shadow:0 6px 0 rgba(217,190,140,.55), 0 20px 36px rgba(0,0,0,.5);padding:28px 24px 26px}
+.rv-card::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:30px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(140,100,40,.15),transparent);pointer-events:none}
+.rv-watermark{right:16px;top:14px;width:56px;height:56px;border:3px solid rgba(199,62,44,.8);border-radius:48% 52% 55% 45%/52% 48% 55% 45%;color:#C73E2C;background:rgba(255,246,220,.55);font-size:25px;display:grid;place-items:center;transform:rotate(9deg);line-height:1}
+.rv-q{border-left:3px solid #C4502F;color:#6B5843}
+.rv-todo-strip{background:#FFF3A0;color:#5A4028;transform:rotate(-1.1deg);box-shadow:0 6px 12px rgba(60,35,0,.25);border:0;border-radius:3px;position:relative;padding:22px 14px 12px}
+.rv-todo-strip::before{content:"";position:absolute;top:5px;left:50%;margin-left:-6px;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FF9D8A,#C73E2C);box-shadow:0 2px 3px rgba(0,0,0,.3)}
+.rv-todo-strip .rv-block-label{color:#A03A2A}
+.rv-btn.pick{background:linear-gradient(180deg,#D9603B,#C4502F);border-radius:58% 42% 55% 45%/14px 14px 14px 14px;box-shadow:0 4px 0 #8F3520}
+.rv-btn.pin{background:linear-gradient(180deg,#E7BE62,#D8A24A);color:#3B2A12;border-radius:42% 58% 45% 55%/14px 14px 14px 14px;box-shadow:0 4px 0 #9A742A}
+.rv-btn.pass{background:#EFE7D2;color:#7A6753;border:2px solid #C9B98F;border-radius:14px;box-shadow:0 3px 0 #C9B98F}
+.rv-finish .rv-card{transform:rotate(.3deg)}
+.rv-finish .rv-btn{background:#EFE7D2;color:#5A4028;border:2px solid #C9B98F;box-shadow:0 3px 0 #C9B98F}
+
 </style>
 </style>
 </head>
@@ -351,7 +369,7 @@ button,.day,.shelf-card,.feat-card,.link-card,.q-toggle,.seg button{transition:t
       <button class="spot" style="left:0;top:4%;width:25%;height:68%" onclick="roomTap('shelf')"><span class="dot"></span><span class="tag">本棚</span></button>
       <button class="spot" style="left:35%;top:8%;width:57%;height:34%" onclick="roomTap('board')"><span class="dot"></span><span class="tag">メモ</span><span class="bdg" id="bdgBoard" hidden></span></button>
       <button class="spot" style="left:18%;top:45%;width:48%;height:29%" onclick="roomTap('book')"><span class="dot"></span><span class="tag">開いた本</span><span class="bdg" id="bdgBook" hidden></span></button>
-      <button class="spot" style="left:66%;top:44%;width:34%;height:34%" onclick="roomTap('sofa')"><span class="dot"></span><span class="tag">ロボ</span></button>
+      <button class="spot tag-top" style="left:66%;top:44%;width:34%;height:34%" onclick="roomTap('sofa')"><span class="dot"></span><span class="tag">ロボ</span></button>
     </div>
     <div class="list-wrap" id="listBody"></div>
     <section class="room-panel" id="rp-board">
